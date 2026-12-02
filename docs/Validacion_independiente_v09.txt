@@ -1,0 +1,18 @@
+
+>>> python3.13 -u ./scripts/verificar_grafos_pequenos.py
+48 grafos pequenos aleatorios: OK
+
+>>> python3.13 -u ./scripts/verificar_estructura.py --local
+OK NetworkX: facebook_combined.txt (todas las metricas y particiones)
+OK NetworkX: email-Eu-core.txt (todas las metricas y particiones)
+
+>>> python3.13 -u ./scripts/verificar_centralidad.py --local
+OK 48 grafos pequenos aleatorios (NetworkX 3.6.1)
+Verificando facebook (puede tardar)...
+OK facebook (NetworkX)
+Verificando email (puede tardar)...
+OK email (NetworkX)
+
+>>> python3.13 -u ./scripts/verificar_recomendacion.py
+OK: 12 usuarios x 4 metodos contrastados por referencia matricial independiente
+OK: contrastes independientes

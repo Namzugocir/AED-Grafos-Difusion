@@ -1,0 +1,408 @@
+{
+  "files": {
+    "KuaiRec.zip": {
+      "bytes": 431964858,
+      "sha256": "c23f211cf109c7a060a25a4afe9e8c681b1ccbbc816cca921d87ad37dd11c70c"
+    },
+    "user_features_raw.csv": {
+      "bytes": 1541558,
+      "sha256": "444d0dd38d24f0e80f960a5241984d4c658db1d7c627e6565e300a6e626d2b15"
+    },
+    "video_raw_categories_multi.csv": {
+      "bytes": 1724451,
+      "sha256": "4cfde4bf7c37bcef31f68a164d5832aa6ee7d10fdd8f48434256e33292a448d5"
+    },
+    "facebook.tar.gz": {
+      "bytes": 732104,
+      "sha256": "78594c43169b698e99a77741bc298581af87146e4f3d3e8ad48a48361b5d92b6"
+    },
+    "facebook_combined.txt.gz": {
+      "bytes": 218576,
+      "sha256": "125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7"
+    },
+    "email-Eu-core.txt.gz": {
+      "bytes": 79754,
+      "sha256": "4b47acdb80197b085fe63c819c357ae488131ee904ed93d1b219a68b0f9e245f"
+    },
+    "email-Eu-core-department-labels.txt.gz": {
+      "bytes": 2663,
+      "sha256": "e5abe5b4581a480032a63adcf2576c161785f45692642c6ebb0b1276f0f33669"
+    }
+  },
+  "kuai_social": {
+    "rows": 472,
+    "source_users": 472,
+    "endpoints": 472,
+    "outside_profiles": 0,
+    "observed_graph": {
+      "vertices": 472,
+      "raw_edges": 670,
+      "unique_arcs": 670,
+      "loops": 0,
+      "undirected_edges": 335,
+      "reciprocal_arc_fraction": 1.0,
+      "components": 192,
+      "largest": 8,
+      "isolates": 0,
+      "component_sizes": {
+        "2": 142,
+        "5": 6,
+        "3": 33,
+        "4": 5,
+        "6": 4,
+        "7": 1,
+        "8": 1
+      }
+    },
+    "all_profile_graph": {
+      "vertices": 7176,
+      "raw_edges": 670,
+      "unique_arcs": 670,
+      "loops": 0,
+      "undirected_edges": 335,
+      "reciprocal_arc_fraction": 1.0,
+      "components": 6896,
+      "largest": 8,
+      "isolates": 6704,
+      "component_sizes": {
+        "1": 6704,
+        "2": 142,
+        "5": 6,
+        "3": 33,
+        "4": 5,
+        "6": 4,
+        "7": 1,
+        "8": 1
+      }
+    }
+  },
+  "big_matrix": {
+    "rows": 12530806,
+    "users": 7176,
+    "videos": 10728,
+    "missing": {
+      "user_id": 0,
+      "video_id": 0,
+      "play_duration": 0,
+      "video_duration": 0,
+      "time": 0,
+      "date": 0,
+      "timestamp": 0,
+      "watch_ratio": 0
+    },
+    "date_min": 20200705.0,
+    "date_max": 20200905.0,
+    "watch_ratio_above_one": 4237441,
+    "watch_ratio_negative": 0,
+    "nonpositive_duration": 0,
+    "watch_ratio_mean": 0.9445059205741878,
+    "social_overlap": 472,
+    "profile_overlap": 7176
+  },
+  "small_matrix": {
+    "rows": 4676570,
+    "users": 1411,
+    "videos": 3327,
+    "missing": {
+      "user_id": 0,
+      "video_id": 0,
+      "play_duration": 0,
+      "video_duration": 0,
+      "time": 181992,
+      "date": 181992,
+      "timestamp": 181992,
+      "watch_ratio": 0
+    },
+    "date_min": 20200705.0,
+    "date_max": 20200905.0,
+    "watch_ratio_above_one": 1514717,
+    "watch_ratio_negative": 0,
+    "nonpositive_duration": 0,
+    "watch_ratio_mean": 0.9070694783381411,
+    "social_overlap": 146,
+    "profile_overlap": 1411
+  },
+  "item_categories": {
+    "rows": 10728,
+    "unique_ids": 10728,
+    "columns": [
+      "video_id",
+      "feat"
+    ],
+    "missing": {}
+  },
+  "kuairec_caption_category": {
+    "rows": 10732,
+    "unique_ids": 10730,
+    "columns": [
+      "video_id",
+      "manual_cover_text",
+      "caption",
+      "topic_tag",
+      "first_level_category_id",
+      "first_level_category_name",
+      "second_level_category_id",
+      "second_level_category_name",
+      "third_level_category_id",
+      "third_level_category_name"
+    ],
+    "missing": {
+      "video_id": 1,
+      "caption": 1355,
+      "topic_tag": 4,
+      "first_level_category_id": 4,
+      "first_level_category_name": 4,
+      "second_level_category_id": 4,
+      "second_level_category_name": 4,
+      "third_level_category_id": 8,
+      "third_level_category_name": 8
+    },
+    "top_categories": {
+      "民生资讯": 1095,
+      "时尚": 1034,
+      "其他": 913,
+      "颜值": 824,
+      "情感": 532,
+      "美食": 475,
+      "明星娱乐": 471,
+      "舞蹈": 422,
+      "生活": 417,
+      "自拍": 379,
+      "喜剧": 366,
+      "亲子": 363,
+      "运动": 317,
+      "艺术": 309,
+      "二次元": 257
+    }
+  },
+  "item_daily_features": {
+    "rows": 343341,
+    "unique_ids": 10728,
+    "columns": [
+      "video_id",
+      "date",
+      "author_id",
+      "video_type",
+      "upload_dt",
+      "upload_type",
+      "visible_status",
+      "video_duration",
+      "video_width",
+      "video_height",
+      "music_id",
+      "video_tag_id",
+      "video_tag_name",
+      "show_cnt",
+      "show_user_num",
+      "play_cnt",
+      "play_user_num",
+      "play_duration",
+      "complete_play_cnt",
+      "complete_play_user_num",
+      "valid_play_cnt",
+      "valid_play_user_num",
+      "long_time_play_cnt",
+      "long_time_play_user_num",
+      "short_time_play_cnt",
+      "short_time_play_user_num",
+      "play_progress",
+      "comment_stay_duration",
+      "like_cnt",
+      "like_user_num",
+      "click_like_cnt",
+      "double_click_cnt",
+      "cancel_like_cnt",
+      "cancel_like_user_num",
+      "comment_cnt",
+      "comment_user_num",
+      "direct_comment_cnt",
+      "reply_comment_cnt",
+      "delete_comment_cnt",
+      "delete_comment_user_num",
+      "comment_like_cnt",
+      "comment_like_user_num",
+      "follow_cnt",
+      "follow_user_num",
+      "cancel_follow_cnt",
+      "cancel_follow_user_num",
+      "share_cnt",
+      "share_user_num",
+      "download_cnt",
+      "download_user_num",
+      "report_cnt",
+      "report_user_num",
+      "reduce_similar_cnt",
+      "reduce_similar_user_num",
+      "collect_cnt",
+      "collect_user_num",
+      "cancel_collect_cnt",
+      "cancel_collect_user_num"
+    ],
+    "missing": {
+      "video_duration": 10598,
+      "video_tag_name": 32434,
+      "collect_cnt": 69683,
+      "collect_user_num": 69683,
+      "cancel_collect_cnt": 69683,
+      "cancel_collect_user_num": 69683
+    },
+    "date_min": 20200705,
+    "date_max": 20200905,
+    "author_ids": 8369,
+    "duplicate_video_dates": 0
+  },
+  "user_features": {
+    "rows": 7176,
+    "unique_ids": 7176,
+    "columns": [
+      "user_id",
+      "user_active_degree",
+      "is_lowactive_period",
+      "is_live_streamer",
+      "is_video_author",
+      "follow_user_num",
+      "follow_user_num_range",
+      "fans_user_num",
+      "fans_user_num_range",
+      "friend_user_num",
+      "friend_user_num_range",
+      "register_days",
+      "register_days_range",
+      "onehot_feat0",
+      "onehot_feat1",
+      "onehot_feat2",
+      "onehot_feat3",
+      "onehot_feat4",
+      "onehot_feat5",
+      "onehot_feat6",
+      "onehot_feat7",
+      "onehot_feat8",
+      "onehot_feat9",
+      "onehot_feat10",
+      "onehot_feat11",
+      "onehot_feat12",
+      "onehot_feat13",
+      "onehot_feat14",
+      "onehot_feat15",
+      "onehot_feat16",
+      "onehot_feat17"
+    ],
+    "missing": {
+      "onehot_feat4": 201,
+      "onehot_feat12": 77,
+      "onehot_feat13": 75,
+      "onehot_feat14": 75,
+      "onehot_feat15": 74,
+      "onehot_feat16": 74,
+      "onehot_feat17": 74
+    }
+  },
+  "user_features_raw": {
+    "rows": 7176,
+    "unique_ids": 7176,
+    "columns": [
+      "user_id",
+      "user_active_degree",
+      "is_lowactive_period",
+      "gender",
+      "age_range",
+      "is_live_author",
+      "is_photo_author",
+      "follow_user_num",
+      "follow_user_num_range",
+      "fans_user_num",
+      "fans_user_num_range",
+      "friend_user_num",
+      "friend_user_num_range",
+      "phone_brand",
+      "phone_model",
+      "mod_price",
+      "fre_country",
+      "fre_country_region",
+      "fre_province",
+      "fre_city",
+      "fre_city_level",
+      "fre_community_type",
+      "register_days",
+      "register_days_range",
+      "is_install_douyin",
+      "is_install_huoshan",
+      "is_install_xigua",
+      "is_install_douyu",
+      "is_install_huya",
+      "is_install_yy",
+      "platform",
+      "os_version",
+      "app_download_channel",
+      "app_version",
+      "app_major_version",
+      "app_minor_version",
+      "isp"
+    ],
+    "missing": {
+      "is_install_douyin": 77,
+      "is_install_huoshan": 75,
+      "is_install_xigua": 75,
+      "is_install_douyu": 74,
+      "is_install_huya": 74,
+      "is_install_yy": 74
+    }
+  },
+  "video_raw_categories_multi": {
+    "rows": 26826,
+    "unique_ids": 10683,
+    "columns": [
+      "video_id",
+      "category_name",
+      "category_id",
+      "category_level",
+      "prob",
+      "source",
+      "upload_date",
+      "category_online",
+      "root_id",
+      "root_name",
+      "parent_id",
+      "parent_name",
+      "type"
+    ],
+    "missing": {}
+  },
+  "facebook_combined": {
+    "vertices": 4039,
+    "raw_edges": 88234,
+    "unique_arcs": 88234,
+    "loops": 0,
+    "undirected_edges": 88234,
+    "reciprocal_arc_fraction": null,
+    "components": 1,
+    "largest": 4039,
+    "isolates": 0,
+    "component_sizes": {
+      "4039": 1
+    }
+  },
+  "email-Eu-core": {
+    "vertices": 1005,
+    "raw_edges": 25571,
+    "unique_arcs": 25571,
+    "loops": 642,
+    "undirected_edges": 16064,
+    "reciprocal_arc_fraction": 0.7112198644149385,
+    "components": 20,
+    "largest": 986,
+    "isolates": 19,
+    "component_sizes": {
+      "986": 1,
+      "1": 19
+    }
+  },
+  "email_labels": {
+    "rows": 1005,
+    "departments": 42
+  },
+  "facebook_archive": {
+    "files": 50,
+    "ego_graphs": 10
+  }
+}

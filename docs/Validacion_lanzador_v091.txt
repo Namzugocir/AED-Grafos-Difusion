@@ -1,0 +1,558 @@
+=== run ===
+
+>>> obtener_datos.py
+    python3.13 -u <PROYECTO>/scripts/obtener_datos.py --copiar <ORIGINALES>
+Obteniendo KuaiRec.zip...
+OK KuaiRec.zip: SHA-256
+Obteniendo user_features_raw.csv...
+OK user_features_raw.csv: SHA-256
+Obteniendo video_raw_categories_multi.csv...
+OK video_raw_categories_multi.csv: SHA-256
+Obteniendo facebook.tar.gz...
+OK facebook.tar.gz: SHA-256
+Obteniendo facebook_combined.txt.gz...
+OK facebook_combined.txt.gz: SHA-256
+Obteniendo email-Eu-core.txt.gz...
+OK email-Eu-core.txt.gz: SHA-256
+Obteniendo email-Eu-core-department-labels.txt.gz...
+OK email-Eu-core-department-labels.txt.gz: SHA-256
+
+>>> Reproducción completa
+    python3.13 -u <PROYECTO>/reproducir.py --make /usr/bin/make
+
+>>> python3.13 -u <PROYECTO>/scripts/obtener_datos.py
+OK KuaiRec.zip: SHA-256
+OK user_features_raw.csv: SHA-256
+OK video_raw_categories_multi.csv: SHA-256
+OK facebook.tar.gz: SHA-256
+OK facebook_combined.txt.gz: SHA-256
+OK email-Eu-core.txt.gz: SHA-256
+OK email-Eu-core-department-labels.txt.gz: SHA-256
+
+>>> python3.13 -u <PROYECTO>/scripts/auditar.py data/raw --out results/auditoria_local.json
+OK auditoría completa
+
+>>> python3.13 -u <PROYECTO>/scripts/preprocesar.py
+facebook_combined: 4039 vertices, 88234 aristas
+email-Eu-core: 1005 vertices, 24929 aristas
+
+>>> python3.13 -u <PROYECTO>/scripts/preprocesar_kuairec.py
+Leyendo small_matrix.csv...
+{
+  "usuarios": 1411,
+  "videos": 3327,
+  "pares": 4676570,
+  "train_observados": 3740220,
+  "train_aristas_positivas": 1211085,
+  "test_pares": 936350,
+  "test_positivos": 303965,
+  "train_usuarios_sin_positivos": 0,
+  "train_videos_sin_positivos": 17,
+  "semilla_split": 66026,
+  "sha256": {
+    "kuairec_train.txt": "c93771f18e07c21d2aff5d91d2457f9423cfca25929ee1e78d168211eaffac7c",
+    "kuairec_test.txt": "0d294f7ed6c19b2ad6ec1c05b1eb5585bb6f10dce4ccf328906bad6595b27b60",
+    "kuairec_usuarios.csv": "813f31b03dd3592c9735c2c0775c9eb2bd4389bee2b850ade1ac452c4b545653",
+    "kuairec_videos.csv": "11ad0c3aedea166b81af81b8e1bf8166af1b79534b6894b95ce52a4aa5ceda07"
+  }
+}
+
+>>> /usr/bin/make -B all test benchmark
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main.cpp src/Grafo.cpp src/Recorridos.cpp src/Estructura.cpp src/Centralidad.cpp -o aed
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main_difusion.cpp src/Difusion.cpp src/Grafo.cpp -o difusion
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main_influencia.cpp src/Influencia.cpp src/Difusion.cpp src/Grafo.cpp -o influencia
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main_recomendacion.cpp src/Recomendacion.cpp -o recomendacion
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main_hibrida.cpp src/Hibrida.cpp src/Influencia.cpp src/Difusion.cpp src/Grafo.cpp -o hibrida
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main_sensibilidad.cpp src/Hibrida.cpp src/Influencia.cpp src/Difusion.cpp src/Grafo.cpp -o sensibilidad
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_grafo.cpp src/Grafo.cpp src/Recorridos.cpp src/Estructura.cpp src/Centralidad.cpp -o test_grafo
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_estructura.cpp src/Grafo.cpp src/Recorridos.cpp src/Estructura.cpp src/Centralidad.cpp -o test_estructura
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_centralidad.cpp src/Grafo.cpp src/Recorridos.cpp src/Estructura.cpp src/Centralidad.cpp -o test_centralidad
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_difusion.cpp src/Difusion.cpp src/Grafo.cpp -o test_difusion
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_influencia.cpp src/Influencia.cpp src/Difusion.cpp src/Grafo.cpp -o test_influencia
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_recomendacion.cpp src/Recomendacion.cpp -o test_recomendacion
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc tests/test_hibrida.cpp src/Hibrida.cpp src/Influencia.cpp src/Difusion.cpp src/Grafo.cpp -o test_hibrida
+./test_grafo
+OK: pruebas de Grafo, BFS y DFS
+./test_estructura
+OK: pruebas de estructura, componentes, puntos criticos y distancias
+./test_centralidad
+OK: pruebas de centralidad y Brandes
+./test_difusion
+OK: pruebas de cascada independiente y BFS multisource
+./test_influencia
+OK: pruebas de diversificacion y maximizacion de influencia
+./test_recomendacion
+OK: pruebas de grafo bipartito y recomendacion
+./test_hibrida
+OK: pruebas de difusion hibrida, tiempos y presupuesto
+./sensibilidad --test
+OK: sensibilidad temporal y cobertura con horizonte
+g++ -std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc src/main_rendimiento.cpp src/Grafo.cpp src/Recorridos.cpp src/Estructura.cpp src/Centralidad.cpp src/Influencia.cpp src/Difusion.cpp -o rendimiento
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_estructura.py
+Vertices: 4039
+Aristas: 88234
+Dirigido: 0
+Alcanzables desde 0 (incluido): 4039
+Calculando componentes y puntos criticos...
+Calculando distancias BFS desde todos los vertices...
+Analisis estructural guardado en results/estructura_facebook_local.json
+Vertices: 1005
+Aristas: 24929
+Dirigido: 1
+Alcanzables desde 0 (incluido): 965
+Calculando componentes y puntos criticos...
+Calculando distancias BFS desde todos los vertices...
+Analisis estructural guardado en results/estructura_email_local.json
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_estructura.py
+OK facebook: resultados coincidentes
+OK email: resultados coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_centralidad.py
+Calculando facebook...
+Vertices: 4039
+Aristas: 88234
+Dirigido: 0
+Alcanzables desde 0 (incluido): 4039
+Calculando centralidades mediante BFS y Brandes...
+Centralidades guardadas en results/centralidad_facebook_local.json
+Calculando email...
+Vertices: 1005
+Aristas: 24929
+Dirigido: 1
+Alcanzables desde 0 (incluido): 965
+Calculando centralidades mediante BFS y Brandes...
+Centralidades guardadas en results/centralidad_email_local.json
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_centralidad.py
+OK facebook: centralidades coincidentes
+OK email: centralidades coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/analizar_centralidad.py
+facebook: rankings y resumen guardados
+  grado_salida__armonica_saliente: Spearman 0.5263; top10 comun 4
+  grado_salida__intermediacion: Spearman 0.7881; top10 comun 5
+  armonica_saliente__intermediacion: Spearman 0.5181; top10 comun 6
+email: rankings y resumen guardados
+  grado_salida__armonica_saliente: Spearman 0.9656; top10 comun 10
+  grado_salida__intermediacion: Spearman 0.9390; top10 comun 6
+  grado_salida__grado_entrada: Spearman 0.9005; top10 comun 7
+  armonica_saliente__intermediacion: Spearman 0.9226; top10 comun 6
+  armonica_saliente__grado_entrada: Spearman 0.8773; top10 comun 7
+  intermediacion__grado_entrada: Spearman 0.8845; top10 comun 7
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_difusion.py
+Simulando facebook: 200 realizaciones por probabilidad y estrategia...
+  50/200 realizaciones
+  100/200 realizaciones
+  150/200 realizaciones
+  200/200 realizaciones
+Simulando email: 200 realizaciones por probabilidad y estrategia...
+  50/200 realizaciones
+  100/200 realizaciones
+  150/200 realizaciones
+  200/200 realizaciones
+
+>>> python3.13 -u <PROYECTO>/scripts/analizar_difusion.py
+facebook: 7000 cascadas verificadas; resumen y curvas guardados
+  aleatorio: 20.69% (p=5%)
+  caso58: 6.93% (p=5%)
+  control_grado58: 8.14% (p=5%)
+  lider_grado: 46.63% (p=5%)
+  top10_armonica: 38.52% (p=5%)
+  top10_grado: 40.62% (p=5%)
+  top10_intermediacion: 30.36% (p=5%)
+email: 10000 cascadas verificadas; resumen y curvas guardados
+  aleatorio: 20.19% (p=5%)
+  lider_grado: 46.19% (p=5%)
+  top10_armonica: 45.97% (p=5%)
+  top10_grado: 46.20% (p=5%)
+  top10_intermediacion: 45.96% (p=5%)
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_difusion.py
+OK facebook: cascadas, candidatos y resumen coincidentes
+OK email: cascadas, candidatos y resumen coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_influencia.py
+facebook: seleccion y evaluacion de influencia...
+  p=1%: entrenamiento (64, 101 candidatos)...
+  p=1%: evaluacion independiente (200)...
+  p=5%: entrenamiento (64, 101 candidatos)...
+  p=5%: evaluacion independiente (200)...
+  p=10%: entrenamiento (64, 101 candidatos)...
+  p=10%: evaluacion independiente (200)...
+  p=20%: entrenamiento (64, 101 candidatos)...
+  p=20%: evaluacion independiente (200)...
+  p=50%: entrenamiento (64, 101 candidatos)...
+  p=50%: evaluacion independiente (200)...
+email: seleccion y evaluacion de influencia...
+  p=1%: entrenamiento (64, 78 candidatos)...
+  p=1%: evaluacion independiente (200)...
+  p=5%: entrenamiento (64, 78 candidatos)...
+  p=5%: evaluacion independiente (200)...
+  p=10%: entrenamiento (64, 78 candidatos)...
+  p=10%: evaluacion independiente (200)...
+  p=20%: entrenamiento (64, 78 candidatos)...
+  p=20%: evaluacion independiente (200)...
+  p=50%: entrenamiento (64, 78 candidatos)...
+  p=50%: evaluacion independiente (200)...
+
+>>> python3.13 -u <PROYECTO>/scripts/analizar_influencia.py
+OK facebook: 24000 cascadas verificadas; resumen guardado
+  aleatoria: 50.72% (delta vs grado -2.73 pp)
+  grado: 53.45% (delta vs grado +0.00 pp)
+  armonica: 50.97% (delta vs grado -2.48 pp)
+  intermediacion: 54.50% (delta vs grado +1.05 pp)
+  diversificada: 55.21% (delta vs grado +1.76 pp)
+  voraz: 54.90% (delta vs grado +1.45 pp)
+OK email: 24000 cascadas verificadas; resumen guardado
+  aleatoria: 46.90% (delta vs grado +0.55 pp)
+  grado: 46.35% (delta vs grado +0.00 pp)
+  armonica: 46.35% (delta vs grado +0.00 pp)
+  intermediacion: 46.32% (delta vs grado -0.03 pp)
+  diversificada: 46.75% (delta vs grado +0.41 pp)
+  voraz: 47.38% (delta vs grado +1.03 pp)
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_influencia.py
+OK facebook: seleccion, cascadas y resumen de influencia coincidentes
+OK email: seleccion, cascadas y resumen de influencia coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_recomendacion.py
+Usuario 0/1411
+Usuario 100/1411
+Usuario 200/1411
+Usuario 300/1411
+Usuario 400/1411
+Usuario 500/1411
+Usuario 600/1411
+Usuario 700/1411
+Usuario 800/1411
+Usuario 900/1411
+Usuario 1000/1411
+Usuario 1100/1411
+Usuario 1200/1411
+Usuario 1300/1411
+Usuario 1400/1411
+Recomendaciones guardadas en recomendacion_local.csv; 2.350 s (no se compara tiempo).
+
+>>> python3.13 -u <PROYECTO>/scripts/analizar_recomendacion.py
+ k             metodo  precision  recall   ndcg  cobertura  popularidad_media
+ 5          aleatoria     0.3279  0.0076 0.3287     0.8912           369.5344
+ 5        popularidad     0.8809  0.0230 0.8873     0.0207           998.4251
+ 5   afinidad_binaria     0.7558  0.0193 0.7587     0.2098           813.9030
+ 5 afinidad_ponderada     0.8564  0.0224 0.8624     0.0763           949.2600
+10          aleatoria     0.3289  0.0153 0.3293     0.9880           368.3102
+10        popularidad     0.8529  0.0441 0.8656     0.0307           964.5167
+10   afinidad_binaria     0.7502  0.0382 0.7537     0.2636           805.8112
+10 afinidad_ponderada     0.8356  0.0433 0.8460     0.1181           923.2954
+20          aleatoria     0.3280  0.0305 0.3285     0.9994           366.1342
+20        popularidad     0.8200  0.0845 0.8379     0.0487           926.6482
+20   afinidad_binaria     0.7437  0.0759 0.7479     0.3333           794.7477
+20 afinidad_ponderada     0.8065  0.0831 0.8219     0.1725           890.2158
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_recomendacion.py
+OK KuaiRec: preprocesamiento, rankings y metricas coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_hibrida.py
+facebook: simulacion hibrida...
+  p=1%: 200 escenarios hibridos...
+  p=5%: 200 escenarios hibridos...
+  p=10%: 200 escenarios hibridos...
+  p=20%: 200 escenarios hibridos...
+  p=50%: 200 escenarios hibridos...
+email: simulacion hibrida...
+  p=1%: 200 escenarios hibridos...
+  p=5%: 200 escenarios hibridos...
+  p=10%: 200 escenarios hibridos...
+  p=20%: 200 escenarios hibridos...
+  p=50%: 200 escenarios hibridos...
+
+>>> python3.13 -u <PROYECTO>/scripts/analizar_hibrida.py
+OK facebook: 16000 cascadas, presupuestos, curvas e invariantes
+OK email: 16000 cascadas, presupuestos, curvas e invariantes
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_hibrida.py
+OK facebook: cascadas hibridas, curvas y cuotas coincidentes
+OK email: cascadas hibridas, curvas y cuotas coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_sensibilidad.py
+facebook: sensibilidad y horizonte...
+p=5: decaimiento y aceptacion
+p=5: optimizacion horizonte
+p=10: decaimiento y aceptacion
+p=10: optimizacion horizonte
+p=20: decaimiento y aceptacion
+p=20: optimizacion horizonte
+email: sensibilidad y horizonte...
+p=5: decaimiento y aceptacion
+p=5: optimizacion horizonte
+p=10: decaimiento y aceptacion
+p=10: optimizacion horizonte
+p=20: decaimiento y aceptacion
+p=20: optimizacion horizonte
+
+>>> python3.13 -u <PROYECTO>/scripts/comparar_sensibilidad.py
+OK facebook: sensibilidad, horizonte y seleccion coincidentes
+OK email: sensibilidad, horizonte y seleccion coincidentes
+
+>>> python3.13 -u <PROYECTO>/scripts/ejecutar_rendimiento.py
+facebook: benchmark (5 repeticiones y calentamiento)
+  repeticion 0/5 (0=calentamiento)
+  repeticion 1/5 (0=calentamiento)
+  repeticion 2/5 (0=calentamiento)
+  repeticion 3/5 (0=calentamiento)
+  repeticion 4/5 (0=calentamiento)
+  repeticion 5/5 (0=calentamiento)
+email: benchmark (5 repeticiones y calentamiento)
+  repeticion 0/5 (0=calentamiento)
+  repeticion 1/5 (0=calentamiento)
+  repeticion 2/5 (0=calentamiento)
+  repeticion 3/5 (0=calentamiento)
+  repeticion 4/5 (0=calentamiento)
+  repeticion 5/5 (0=calentamiento)
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_difusion.py
+OK: 5 figuras (SVG y PNG), 3 tablas, 240 comparaciones de eficiencia, 180 rendimientos marginales, 50 horizontes
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_estructura.py
+OK: 6 figuras (SVG y PNG), 4 tablas; 270 mediciones por etapa/repeticion agregadas
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_recomendacion.py
+OK: 6 figuras (SVG y PNG), 5 tablas; 112880 recomendaciones y 32000 cascadas verificadas
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_sensibilidad.py
+OK: 4 figuras (SVG y PNG), 4 tablas; 43200 cascadas verificadas
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_diagramas.py
+OK: 5 diagramas (SVG y PNG); ejemplos sinteticos, no resultados experimentales
+
+>>> python3.13 -u <PROYECTO>/scripts/verificar_figuras.py --autoprueba
+OK tanda1/tabla_eficiencia_relativa.csv
+OK tanda1/tabla_horizonte_temporal.csv
+OK tanda1/tabla_rendimiento_marginal.csv
+OK tanda2/tabla_coste_beneficio.csv
+OK tanda2/tabla_distancias.csv
+OK tanda2/tabla_estructura.csv
+OK tanda2/tabla_rendimiento.csv
+OK tanda3/tabla_concentracion_recomendacion.csv
+OK tanda3/tabla_deciles_popularidad.csv
+OK tanda3/tabla_efecto_cuotas.csv
+OK tanda3/tabla_eficiencia_exposiciones.csv
+OK tanda3/tabla_precision_pareada.csv
+OK tanda4/tabla_contraste_horizonte.csv
+OK tanda4/tabla_contraste_temporal.csv
+OK tanda4/tabla_horizonte.csv
+OK tanda4/tabla_sensibilidad.csv
+OK control negativo: alteración deliberada del factor detectada
+OK 16 tablas; 26 pares SVG/PNG presentes; tiempos no comparados numéricamente
+OK: reproducción y comparación terminadas
+difusion: 17000
+influencia: 48000
+hibrida: 32000
+sensibilidad: 25200
+horizonte: 18000
+cascadas_total: 140200
+recomendaciones: 112880
+tablas: 16
+figuras_png: 21
+diagramas_png: 5
+
+Estado: correcto. Duración: 170.2 s
+Informe: <PROYECTO>/results/ejecuciones/20261202T001508_867168Z.json
+Registro: <PROYECTO>/results/ejecuciones/20261202T001508_867168Z.log
+
+
+=== verificar ===
+
+>>> obtener_datos.py
+    python3.13 -u <PROYECTO>/scripts/obtener_datos.py
+OK KuaiRec.zip: SHA-256
+OK user_features_raw.csv: SHA-256
+OK video_raw_categories_multi.csv: SHA-256
+OK facebook.tar.gz: SHA-256
+OK facebook_combined.txt.gz: SHA-256
+OK email-Eu-core.txt.gz: SHA-256
+OK email-Eu-core-department-labels.txt.gz: SHA-256
+
+>>> comparar_estructura.py
+    python3.13 -u <PROYECTO>/scripts/comparar_estructura.py
+OK facebook: resultados coincidentes
+OK email: resultados coincidentes
+
+>>> comparar_centralidad.py
+    python3.13 -u <PROYECTO>/scripts/comparar_centralidad.py
+OK facebook: centralidades coincidentes
+OK email: centralidades coincidentes
+
+>>> comparar_difusion.py
+    python3.13 -u <PROYECTO>/scripts/comparar_difusion.py
+OK facebook: cascadas, candidatos y resumen coincidentes
+OK email: cascadas, candidatos y resumen coincidentes
+
+>>> comparar_influencia.py
+    python3.13 -u <PROYECTO>/scripts/comparar_influencia.py
+OK facebook: seleccion, cascadas y resumen de influencia coincidentes
+OK email: seleccion, cascadas y resumen de influencia coincidentes
+
+>>> comparar_recomendacion.py
+    python3.13 -u <PROYECTO>/scripts/comparar_recomendacion.py
+OK KuaiRec: preprocesamiento, rankings y metricas coincidentes
+
+>>> comparar_hibrida.py
+    python3.13 -u <PROYECTO>/scripts/comparar_hibrida.py
+OK facebook: cascadas hibridas, curvas y cuotas coincidentes
+OK email: cascadas hibridas, curvas y cuotas coincidentes
+
+>>> comparar_sensibilidad.py
+    python3.13 -u <PROYECTO>/scripts/comparar_sensibilidad.py
+OK facebook: sensibilidad, horizonte y seleccion coincidentes
+OK email: sensibilidad, horizonte y seleccion coincidentes
+
+>>> verificar_figuras.py
+    python3.13 -u <PROYECTO>/scripts/verificar_figuras.py --autoprueba
+OK tanda1/tabla_eficiencia_relativa.csv
+OK tanda1/tabla_horizonte_temporal.csv
+OK tanda1/tabla_rendimiento_marginal.csv
+OK tanda2/tabla_coste_beneficio.csv
+OK tanda2/tabla_distancias.csv
+OK tanda2/tabla_estructura.csv
+OK tanda2/tabla_rendimiento.csv
+OK tanda3/tabla_concentracion_recomendacion.csv
+OK tanda3/tabla_deciles_popularidad.csv
+OK tanda3/tabla_efecto_cuotas.csv
+OK tanda3/tabla_eficiencia_exposiciones.csv
+OK tanda3/tabla_precision_pareada.csv
+OK tanda4/tabla_contraste_horizonte.csv
+OK tanda4/tabla_contraste_temporal.csv
+OK tanda4/tabla_horizonte.csv
+OK tanda4/tabla_sensibilidad.csv
+OK control negativo: alteración deliberada del factor detectada
+OK 16 tablas; 26 pares SVG/PNG presentes; tiempos no comparados numéricamente
+difusion: 17000
+influencia: 48000
+hibrida: 32000
+sensibilidad: 25200
+horizonte: 18000
+cascadas_total: 140200
+recomendaciones: 112880
+tablas: 16
+figuras_png: 21
+diagramas_png: 5
+
+Estado: correcto. Duración: 8.8 s
+Informe: <PROYECTO>/results/ejecuciones/20261202T001815_960418Z.json
+Registro: <PROYECTO>/results/ejecuciones/20261202T001815_960418Z.log
+
+
+=== negative ===
+
+>>> obtener_datos.py
+    python3.13 -u <PROYECTO>/scripts/obtener_datos.py
+OK KuaiRec.zip: SHA-256
+OK user_features_raw.csv: SHA-256
+OK video_raw_categories_multi.csv: SHA-256
+OK facebook.tar.gz: SHA-256
+OK facebook_combined.txt.gz: SHA-256
+OK email-Eu-core.txt.gz: SHA-256
+OK email-Eu-core-department-labels.txt.gz: SHA-256
+
+>>> comparar_estructura.py
+    python3.13 -u <PROYECTO>/scripts/comparar_estructura.py
+ERROR facebook: ['vertices']
+ERROR: comparar_estructura.py: código de salida 1. Consulte el registro.
+
+Estado: error. Duración: 2.5 s
+Informe: <PROYECTO>/results/ejecuciones/20261202T001825_990702Z.json
+Registro: <PROYECTO>/results/ejecuciones/20261202T001825_990702Z.log
+
+
+=== figuras ===
+
+>>> Regenerar y contrastar figuras
+    python3.13 -u <PROYECTO>/reproducir.py --solo-figuras
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_difusion.py
+OK: 5 figuras (SVG y PNG), 3 tablas, 240 comparaciones de eficiencia, 180 rendimientos marginales, 50 horizontes
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_estructura.py
+OK: 6 figuras (SVG y PNG), 4 tablas; 270 mediciones por etapa/repeticion agregadas
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_recomendacion.py
+OK: 6 figuras (SVG y PNG), 5 tablas; 112880 recomendaciones y 32000 cascadas verificadas
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_sensibilidad.py
+OK: 4 figuras (SVG y PNG), 4 tablas; 43200 cascadas verificadas
+
+>>> python3.13 -u <PROYECTO>/scripts/graficas_diagramas.py
+OK: 5 diagramas (SVG y PNG); ejemplos sinteticos, no resultados experimentales
+
+>>> python3.13 -u <PROYECTO>/scripts/verificar_figuras.py --autoprueba
+OK tanda1/tabla_eficiencia_relativa.csv
+OK tanda1/tabla_horizonte_temporal.csv
+OK tanda1/tabla_rendimiento_marginal.csv
+OK tanda2/tabla_coste_beneficio.csv
+OK tanda2/tabla_distancias.csv
+OK tanda2/tabla_estructura.csv
+OK tanda2/tabla_rendimiento.csv
+OK tanda3/tabla_concentracion_recomendacion.csv
+OK tanda3/tabla_deciles_popularidad.csv
+OK tanda3/tabla_efecto_cuotas.csv
+OK tanda3/tabla_eficiencia_exposiciones.csv
+OK tanda3/tabla_precision_pareada.csv
+OK tanda4/tabla_contraste_horizonte.csv
+OK tanda4/tabla_contraste_temporal.csv
+OK tanda4/tabla_horizonte.csv
+OK tanda4/tabla_sensibilidad.csv
+OK control negativo: alteración deliberada del factor detectada
+OK 16 tablas; 26 pares SVG/PNG presentes; tiempos no comparados numéricamente
+OK: figuras regeneradas y tablas contrastadas
+
+Estado: correcto. Duración: 25.5 s
+Informe: <PROYECTO>/results/ejecuciones/20261202T001839_873088Z.json
+Registro: <PROYECTO>/results/ejecuciones/20261202T001839_873088Z.log
+
+
+=== instalación venv limpia: fallo del índice disponible ===
+
+>>> Crear entorno virtual
+    python3.13 -m venv <PRUEBA_VENV>/.venv
+
+>>> Instalar dependencias fijadas
+    <PRUEBA_VENV>/.venv/bin/python -m pip install -r <PRUEBA_VENV>/requirements-entrega.txt
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+ERROR: Could not find a version that satisfies the requirement numpy==2.3.5 (from versions: none)
+ERROR: No matching distribution found for numpy==2.3.5
+ERROR: Instalar dependencias fijadas: código de salida 1. Consulte el registro.
+
+Estado: error. Duración: 3.1 s
+Informe: <PRUEBA_VENV>/results/ejecuciones/20261202T001605_964506Z.json
+Registro: <PRUEBA_VENV>/results/ejecuciones/20261202T001605_964506Z.log
+
+
+=== Contrastes independientes ===
+
+>>> Contrastes independientes
+    python3.13 -u <PROYECTO>/reproducir.py --independiente
+
+>>> python3.13 -u <PROYECTO>/scripts/verificar_grafos_pequenos.py
+48 grafos pequenos aleatorios: OK
+
+>>> python3.13 -u <PROYECTO>/scripts/verificar_estructura.py --local
+OK NetworkX: facebook_combined.txt (todas las metricas y particiones)
+OK NetworkX: email-Eu-core.txt (todas las metricas y particiones)
+
+>>> python3.13 -u <PROYECTO>/scripts/verificar_centralidad.py --local
+OK 48 grafos pequenos aleatorios (NetworkX 3.6.1)
+Verificando facebook (puede tardar)...
+OK facebook (NetworkX)
+Verificando email (puede tardar)...
+OK email (NetworkX)
+
+>>> python3.13 -u <PROYECTO>/scripts/verificar_recomendacion.py
+OK: 12 usuarios x 4 metodos contrastados por referencia matricial independiente
+OK: contrastes independientes
+
+Estado: correcto. Duración: 177.7 s
+Informe: <PROYECTO>/results/ejecuciones/20261202T001829_353225Z.json
+Registro: <PROYECTO>/results/ejecuciones/20261202T001829_353225Z.log

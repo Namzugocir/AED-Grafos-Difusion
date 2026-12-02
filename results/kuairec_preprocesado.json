@@ -1,0 +1,18 @@
+{
+  "pares": 4676570,
+  "semilla_split": 66026,
+  "sha256": {
+    "kuairec_test.txt": "0d294f7ed6c19b2ad6ec1c05b1eb5585bb6f10dce4ccf328906bad6595b27b60",
+    "kuairec_train.txt": "c93771f18e07c21d2aff5d91d2457f9423cfca25929ee1e78d168211eaffac7c",
+    "kuairec_usuarios.csv": "813f31b03dd3592c9735c2c0775c9eb2bd4389bee2b850ade1ac452c4b545653",
+    "kuairec_videos.csv": "11ad0c3aedea166b81af81b8e1bf8166af1b79534b6894b95ce52a4aa5ceda07"
+  },
+  "test_pares": 936350,
+  "test_positivos": 303965,
+  "train_aristas_positivas": 1211085,
+  "train_observados": 3740220,
+  "train_usuarios_sin_positivos": 0,
+  "train_videos_sin_positivos": 17,
+  "usuarios": 1411,
+  "videos": 3327
+}

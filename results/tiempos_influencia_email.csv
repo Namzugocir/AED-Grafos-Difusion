@@ -1,0 +1,12 @@
+p_pct,etapa,milisegundos
+0,diversificar,0
+1,entrenar_voraz,20
+1,evaluar_todas,59
+5,entrenar_voraz,59
+5,evaluar_todas,97
+10,entrenar_voraz,93
+10,evaluar_todas,115
+20,entrenar_voraz,115
+20,evaluar_todas,147
+50,entrenar_voraz,174
+50,evaluar_todas,231

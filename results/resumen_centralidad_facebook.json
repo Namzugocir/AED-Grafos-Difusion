@@ -1,0 +1,398 @@
+{
+  "vertices": 4039,
+  "correlaciones": {
+    "grado_salida__armonica_saliente": 0.5263357955037443,
+    "grado_salida__intermediacion": 0.7881420693888129,
+    "armonica_saliente__intermediacion": 0.5181321251891815
+  },
+  "coincidencias_top": {
+    "grado_salida__armonica_saliente": {
+      "10": 4,
+      "50": 10,
+      "100": 25
+    },
+    "grado_salida__intermediacion": {
+      "10": 5,
+      "50": 9,
+      "100": 15
+    },
+    "armonica_saliente__intermediacion": {
+      "10": 6,
+      "50": 27,
+      "100": 45
+    }
+  },
+  "lideres": {
+    "grado_salida": {
+      "id_grafo": 107,
+      "id_original": 107,
+      "grado_salida": 1045,
+      "armonica_saliente": 0.5664891860657129,
+      "intermediacion": 0.4805180785560146,
+      "alcanzables_sin_origen": 4038,
+      "rango_grado_salida": 1.0,
+      "rango_armonica_saliente": 1.0,
+      "rango_intermediacion": 1.0
+    },
+    "armonica_saliente": {
+      "id_grafo": 107,
+      "id_original": 107,
+      "grado_salida": 1045,
+      "armonica_saliente": 0.5664891860657129,
+      "intermediacion": 0.4805180785560146,
+      "alcanzables_sin_origen": 4038,
+      "rango_grado_salida": 1.0,
+      "rango_armonica_saliente": 1.0,
+      "rango_intermediacion": 1.0
+    },
+    "intermediacion": {
+      "id_grafo": 107,
+      "id_original": 107,
+      "grado_salida": 1045,
+      "armonica_saliente": 0.5664891860657129,
+      "intermediacion": 0.4805180785560146,
+      "alcanzables_sin_origen": 4038,
+      "rango_grado_salida": 1.0,
+      "rango_armonica_saliente": 1.0,
+      "rango_intermediacion": 1.0
+    }
+  },
+  "top10": {
+    "grado_salida": [
+      {
+        "id_grafo": 107,
+        "id_original": 107,
+        "grado_salida": 1045,
+        "armonica_saliente": 0.5664891860657129,
+        "intermediacion": 0.4805180785560146,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 1.0,
+        "rango_armonica_saliente": 1.0,
+        "rango_intermediacion": 1.0
+      },
+      {
+        "id_grafo": 1684,
+        "id_original": 1684,
+        "grado_salida": 792,
+        "armonica_saliente": 0.49155935281489743,
+        "intermediacion": 0.3377974497302,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 2.0,
+        "rango_armonica_saliente": 2.0,
+        "rango_intermediacion": 2.0
+      },
+      {
+        "id_grafo": 1912,
+        "id_original": 1912,
+        "grado_salida": 755,
+        "armonica_saliente": 0.44792388971435376,
+        "intermediacion": 0.22929533958687848,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 3.0,
+        "rango_armonica_saliente": 3.0,
+        "rango_intermediacion": 4.0
+      },
+      {
+        "id_grafo": 3437,
+        "id_original": 3437,
+        "grado_salida": 547,
+        "armonica_saliente": 0.389673105497779,
+        "intermediacion": 0.23611535735892794,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 4.0,
+        "rango_armonica_saliente": 24.0,
+        "rango_intermediacion": 3.0
+      },
+      {
+        "id_grafo": 0,
+        "id_original": 0,
+        "grado_salida": 347,
+        "armonica_saliente": 0.41851989433710957,
+        "intermediacion": 0.14630592147442847,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 5.0,
+        "rango_armonica_saliente": 7.0,
+        "rango_intermediacion": 6.0
+      },
+      {
+        "id_grafo": 2543,
+        "id_original": 2543,
+        "grado_salida": 294,
+        "armonica_saliente": 0.35577490035144155,
+        "intermediacion": 0.007604626657378422,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 6.0,
+        "rango_armonica_saliente": 361.0,
+        "rango_intermediacion": 25.0
+      },
+      {
+        "id_grafo": 2347,
+        "id_original": 2347,
+        "grado_salida": 291,
+        "armonica_saliente": 0.3461992028114046,
+        "intermediacion": 0.0031998747402822996,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 7.0,
+        "rango_armonica_saliente": 861.0,
+        "rango_intermediacion": 40.0
+      },
+      {
+        "id_grafo": 1888,
+        "id_original": 1888,
+        "grado_salida": 254,
+        "armonica_saliente": 0.3756356281987831,
+        "intermediacion": 0.00011843302938197082,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 8.0,
+        "rango_armonica_saliente": 57.0,
+        "rango_intermediacion": 351.0
+      },
+      {
+        "id_grafo": 1800,
+        "id_original": 1800,
+        "grado_salida": 245,
+        "armonica_saliente": 0.37538798084860964,
+        "intermediacion": 0.00015282194124476651,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 9.0,
+        "rango_armonica_saliente": 58.0,
+        "rango_intermediacion": 309.0
+      },
+      {
+        "id_grafo": 1663,
+        "id_original": 1663,
+        "grado_salida": 235,
+        "armonica_saliente": 0.3895864289252028,
+        "intermediacion": 0.0011001111788031938,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 10.0,
+        "rango_armonica_saliente": 25.0,
+        "rango_intermediacion": 89.0
+      }
+    ],
+    "armonica_saliente": [
+      {
+        "id_grafo": 107,
+        "id_original": 107,
+        "grado_salida": 1045,
+        "armonica_saliente": 0.5664891860657129,
+        "intermediacion": 0.4805180785560146,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 1.0,
+        "rango_armonica_saliente": 1.0,
+        "rango_intermediacion": 1.0
+      },
+      {
+        "id_grafo": 1684,
+        "id_original": 1684,
+        "grado_salida": 792,
+        "armonica_saliente": 0.49155935281489743,
+        "intermediacion": 0.3377974497302,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 2.0,
+        "rango_armonica_saliente": 2.0,
+        "rango_intermediacion": 2.0
+      },
+      {
+        "id_grafo": 1912,
+        "id_original": 1912,
+        "grado_salida": 755,
+        "armonica_saliente": 0.44792388971435376,
+        "intermediacion": 0.22929533958687848,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 3.0,
+        "rango_armonica_saliente": 3.0,
+        "rango_intermediacion": 4.0
+      },
+      {
+        "id_grafo": 58,
+        "id_original": 58,
+        "grado_salida": 12,
+        "armonica_saliente": 0.43666006273732444,
+        "intermediacion": 0.08436020590796657,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 2957.5,
+        "rango_armonica_saliente": 4.0,
+        "rango_intermediacion": 9.0
+      },
+      {
+        "id_grafo": 428,
+        "id_original": 428,
+        "grado_salida": 115,
+        "armonica_saliente": 0.42906554399864866,
+        "intermediacion": 0.0643090623932386,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 387.5,
+        "rango_armonica_saliente": 5.0,
+        "rango_intermediacion": 10.0
+      },
+      {
+        "id_grafo": 563,
+        "id_original": 563,
+        "grado_salida": 91,
+        "armonica_saliente": 0.42609377579656843,
+        "intermediacion": 0.06278022847240804,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 568.0,
+        "rango_armonica_saliente": 6.0,
+        "rango_intermediacion": 11.0
+      },
+      {
+        "id_grafo": 0,
+        "id_original": 0,
+        "grado_salida": 347,
+        "armonica_saliente": 0.41851989433710957,
+        "intermediacion": 0.14630592147442847,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 5.0,
+        "rango_armonica_saliente": 7.0,
+        "rango_intermediacion": 6.0
+      },
+      {
+        "id_grafo": 483,
+        "id_original": 483,
+        "grado_salida": 231,
+        "armonica_saliente": 0.41125557206535424,
+        "intermediacion": 0.010308265926953502,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 13.0,
+        "rango_armonica_saliente": 8.0,
+        "rango_intermediacion": 24.0
+      },
+      {
+        "id_grafo": 348,
+        "id_original": 348,
+        "grado_salida": 229,
+        "armonica_saliente": 0.4111730229486298,
+        "intermediacion": 0.03799809748091983,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 14.0,
+        "rango_armonica_saliente": 9.0,
+        "rango_intermediacion": 15.0
+      },
+      {
+        "id_grafo": 1577,
+        "id_original": 1577,
+        "grado_salida": 170,
+        "armonica_saliente": 0.40898547135543595,
+        "intermediacion": 0.03978470502937047,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 141.0,
+        "rango_armonica_saliente": 10.0,
+        "rango_intermediacion": 14.0
+      }
+    ],
+    "intermediacion": [
+      {
+        "id_grafo": 107,
+        "id_original": 107,
+        "grado_salida": 1045,
+        "armonica_saliente": 0.5664891860657129,
+        "intermediacion": 0.4805180785560146,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 1.0,
+        "rango_armonica_saliente": 1.0,
+        "rango_intermediacion": 1.0
+      },
+      {
+        "id_grafo": 1684,
+        "id_original": 1684,
+        "grado_salida": 792,
+        "armonica_saliente": 0.49155935281489743,
+        "intermediacion": 0.3377974497302,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 2.0,
+        "rango_armonica_saliente": 2.0,
+        "rango_intermediacion": 2.0
+      },
+      {
+        "id_grafo": 3437,
+        "id_original": 3437,
+        "grado_salida": 547,
+        "armonica_saliente": 0.389673105497779,
+        "intermediacion": 0.23611535735892794,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 4.0,
+        "rango_armonica_saliente": 24.0,
+        "rango_intermediacion": 3.0
+      },
+      {
+        "id_grafo": 1912,
+        "id_original": 1912,
+        "grado_salida": 755,
+        "armonica_saliente": 0.44792388971435376,
+        "intermediacion": 0.22929533958687848,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 3.0,
+        "rango_armonica_saliente": 3.0,
+        "rango_intermediacion": 4.0
+      },
+      {
+        "id_grafo": 1085,
+        "id_original": 1085,
+        "grado_salida": 66,
+        "armonica_saliente": 0.39062242034008804,
+        "intermediacion": 0.14901509211665237,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 858.5,
+        "rango_armonica_saliente": 23.0,
+        "rango_intermediacion": 5.0
+      },
+      {
+        "id_grafo": 0,
+        "id_original": 0,
+        "grado_salida": 347,
+        "armonica_saliente": 0.41851989433710957,
+        "intermediacion": 0.14630592147442847,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 5.0,
+        "rango_armonica_saliente": 7.0,
+        "rango_intermediacion": 6.0
+      },
+      {
+        "id_grafo": 698,
+        "id_original": 698,
+        "grado_salida": 68,
+        "armonica_saliente": 0.3087419514611366,
+        "intermediacion": 0.11533045020560788,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 826.5,
+        "rango_armonica_saliente": 2197.0,
+        "rango_intermediacion": 7.0
+      },
+      {
+        "id_grafo": 567,
+        "id_original": 567,
+        "grado_salida": 63,
+        "armonica_saliente": 0.3587790985636526,
+        "intermediacion": 0.09631033121856228,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 914.0,
+        "rango_armonica_saliente": 276.0,
+        "rango_intermediacion": 8.0
+      },
+      {
+        "id_grafo": 58,
+        "id_original": 58,
+        "grado_salida": 12,
+        "armonica_saliente": 0.43666006273732444,
+        "intermediacion": 0.08436020590796657,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 2957.5,
+        "rango_armonica_saliente": 4.0,
+        "rango_intermediacion": 9.0
+      },
+      {
+        "id_grafo": 428,
+        "id_original": 428,
+        "grado_salida": 115,
+        "armonica_saliente": 0.42906554399864866,
+        "intermediacion": 0.0643090623932386,
+        "alcanzables_sin_origen": 4038,
+        "rango_grado_salida": 387.5,
+        "rango_armonica_saliente": 5.0,
+        "rango_intermediacion": 10.0
+      }
+    ]
+  }
+}

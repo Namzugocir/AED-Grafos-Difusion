@@ -1,0 +1,3 @@
+red,vertices,aristas,grado_medio,grado_mediano,grado_maximo,grado_cero,n_top1pct,cuota_grado_top1pct,gini_grado,pares_alcanzables_pct,distancia_media_finita
+facebook,4039,88234,43.691012627,25.000000000,1045,0,41,6.445927874,0.541412627,100.000000000,3.692506850
+email,1005,24929,24.804975124,14.000000000,333,181,11,8.712744194,0.616249651,78.534518642,2.652819369

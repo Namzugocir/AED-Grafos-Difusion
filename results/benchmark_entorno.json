@@ -1,0 +1,9 @@
+{
+  "plataforma": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "procesador": "AMD EPYC 9V74 80-Core Processor (modelo informado por lscpu en contenedor)",
+  "cpu_logicas": 5,
+  "compilador": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-std=c++17 -Wall -Wextra -pedantic -g -O2 -Isrc (Makefile por defecto)",
+  "repeticiones": 5,
+  "calentamiento": 1
+}
