@@ -5,7 +5,6 @@
 \usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,float,microtype,xcolor,geometry,hyperref,fancyhdr,listings}
 \geometry{top=21mm,bottom=21mm,left=24mm,right=24mm}
 \definecolor{azul}{HTML}{174C70}
-\definecolor{pendiente}{HTML}{9C4B13}
 \hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,citecolor=azul,pdftitle={AED I - Grafos: difusión y recomendación}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
@@ -15,12 +14,9 @@
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single,rulecolor=\color{black!20},showstringspaces=false}
 \newcommand{\figura}[3]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figuras/#1.png}\caption{#3}\end{figure}}
 \newcommand{\por}{\ensuremath{\,\text{\%}}}
-\newcommand{\pend}[1]{\textcolor{pendiente}{\textbf{Pendiente:} #1}}
 \begin{document}
 \begin{titlepage}
 \centering
-{\large Universidad de Murcia\par}
-\vspace{4mm}
 {\large Algoritmos y Estructuras de Datos I\par}
 {\normalsize Curso académico 2026/2027 · Actividad del tema 4\par}
 \vfill
@@ -34,12 +30,11 @@
 \vfill
 {\large\bfseries Integrantes\par}
 Guzmán Rico Chazarra\\
-\pend{confirmar segundo integrante (en la práctica anterior, Ilya Sikharulidze).}\par
+Iván María Quereda Herrero\par
 \vspace{7mm}
 DTIE de Matemáticas e Ingeniería Informática\\
 \vfill
-{\large Borrador de revisión v0.9 · 1 de diciembre de 2026\par}
-{\small No entregar hasta completar las aportaciones y valoraciones individuales.\par}
+{\large Práctica de grafos · Diciembre de 2026\par}
 \end{titlepage}
 \tableofcontents
 \vspace{6mm}
@@ -50,7 +45,7 @@ Las redes sociales permiten distribuir información a través de relaciones entr
 
 El problema que abordamos es determinar cómo utilizar los grafos para mejorar la difusión de información y descubrir contenidos relevantes sin depender exclusivamente de la popularidad. La aplicación práctica sería, por ejemplo, seleccionar los primeros participantes de una campaña o diseñar criterios de recomendación que tengan en cuenta la afinidad y la diversidad de la audiencia.
 
-La actividad del tema 4 \cite{enunciado} propone investigar un problema real, seleccionar datos y algoritmos adecuados, implementar el núcleo en C++, realizar experimentos y documentarlos de forma reproducible. Nuestro trabajo sigue ese planteamiento y utiliza los recorridos de grafos vistos en clase como fundamento de las ampliaciones.
+Hemos querido aprovechar los algoritmos vistos en AED para estudiar un problema con aplicaciones reales. La idea es comparar distintas formas de recorrer y aprovechar las conexiones de un grafo, implementarlas en C++ y comprobar qué resultados ofrecen en redes diferentes.
 \subsection{Objetivos e hipótesis}
 Distinguimos dos bloques: difusión sobre redes de usuarios y recomendación sobre un grafo bipartito usuario--vídeo. Los conectamos mediante un modelo de exposición externa simulado, sin identificar usuarios de un dataset con los de otro.
 \begin{itemize}\setlength\itemsep{2pt}
@@ -60,7 +55,7 @@ Distinguimos dos bloques: difusión sobre redes de usuarios y recomendación sob
 \item H4: la afinidad entre usuarios permite recomendar contenidos con mayor precisión que el azar.
 \item H5: las recomendaciones externas pueden reducir la dependencia de la posición inicial; la política y el momento de exposición pueden cambiar el resultado.
 \end{itemize}
-También comparamos el coste de los algoritmos y el alcance dentro de un plazo limitado. El análisis por categorías temáticas se consideró inicialmente (H6), pero se dejó fuera del alcance final para no dispersar la investigación.
+También comparamos el coste de los algoritmos y el alcance dentro de un plazo limitado. 
 
 \textbf{Alcance del estudio.} No disponemos de registros completos de las retransmisiones, impresiones ni reglas internas de TikTok, Instagram o YouTube. Por ello, diferenciamos los resultados observados de consumo de KuaiRec, las simulaciones sobre grafos sociales y las hipótesis de aplicación a sistemas reales.
 \section{Análisis y diseño}
@@ -99,7 +94,7 @@ Módulo & Responsabilidad y dependencias principales\\\midrule
 \end{table}
 El Makefile compila los ejecutables y las ocho baterías de pruebas con C++17, advertencias y optimización \texttt{-O2}. Los contenedores de la biblioteca estándar se encargan de la gestión de memoria; no necesitamos punteros propietarios ni liberar manualmente cada lista. Los datos se mantienen separados del código y los archivos originales no se modifican. Los módulos no pretenden implementar todas las operaciones posibles del TAD teórico: no necesitamos eliminar vértices dinámicamente ni aristas ponderadas en el grafo social.
 \subsection{Relación con la teoría de grafos}
-La base es el tema 4 de la asignatura \cite{teoria}. No introducimos algoritmos por el mero hecho de incluirlos: los caminos se cuentan en saltos y BFS proporciona distancias mínimas en grafos no ponderados. No se necesita Dijkstra ni un árbol de expansión de coste mínimo para estos objetivos.
+La base de nuestro trabajo son las estructuras y los algoritmos del tema de grafos de AED. Hemos elegido los que mejor se adaptan al problema: como medimos los caminos en número de saltos, BFS nos permite calcular distancias mínimas sin necesidad de Dijkstra. Tampoco necesitamos construir árboles de expansión de coste mínimo.
 \begin{table}[H]\centering\caption{Algoritmos del temario y utilización en el trabajo.}
 \begin{tabularx}{\linewidth}{l X}\toprule
 Concepto del temario & Aplicación\\\midrule
@@ -111,16 +106,16 @@ Puntos de articulación & DFS y valores mínimos de descubrimiento; extensión a
 Warshall & Referencia independiente de alcanzabilidad en pruebas pequeñas, no en la ejecución principal.\\\bottomrule
 \end{tabularx}
 \end{table}
-La diapositiva 68/91 del material de teoría denomina Tarjan al procedimiento de dos DFS con grafo traspuesto. En el código y en esta memoria lo identificamos como Kosaraju, denominación habitual de ese procedimiento. No se debe confundir con el algoritmo de articulaciones basado en valores bajos.
+Para las componentes fuertes seguimos el procedimiento de dos recorridos DFS y el grafo traspuesto visto en teoría. En el código lo denominamos Kosaraju. Para los puentes y las articulaciones utilizamos los tiempos de descubrimiento de DFS y los valores mínimos que pueden alcanzar los descendientes.
 \clearpage
 \subsection{Algoritmos principales y ampliaciones}
 \textbf{Recorridos y conectividad.} BFS utiliza una cola y marca cada vértice al descubrirlo; los vecinos se visitan por distancia creciente. DFS utiliza una pila, explora una rama antes de retroceder y permite recorrer componentes. Para las componentes fuertes, un primer DFS obtiene el orden de finalización y un segundo DFS recorre el traspuesto en orden decreciente. Para articulaciones y puentes se conservan tiempos de descubrimiento y valores mínimos alcanzables desde los descendientes. En Email se aplica este último análisis a la proyección no dirigida. Un punto de articulación cuya eliminación aumenta el número de componentes indica una vulnerabilidad estructural, no necesariamente una gran audiencia.
 
 \textbf{Centralidades.} El grado cuenta vecinos; en Email distinguimos entrada y salida. La cercanía armónica normalizada se calcula mediante BFS desde cada vértice:
 \[ C_H(u)=\frac{1}{V-1}\sum_{v\ne u,\ d(u,v)<\infty}\frac{1}{d(u,v)}. \]
-Los vértices inalcanzables aportan cero. La intermediación mide la fracción de caminos mínimos entre otros vértices que atraviesan al usuario. Utilizamos Brandes \cite{brandes}, una ampliación de BFS que cuenta caminos mínimos, conserva predecesores y acumula dependencias en orden inverso de distancia. No se enumeran todos los caminos. Esta métrica es un complemento del temario, no un algoritmo exigido en clase.
+Los vértices inalcanzables aportan cero. La intermediación mide qué parte de los caminos mínimos entre otros vértices pasa por un usuario. Para calcularla utilizamos Brandes \cite{brandes}, como complemento a lo visto en teoría: BFS cuenta los caminos mínimos y guarda sus predecesores; después se recorre el resultado en orden inverso para repartir las contribuciones. Así evitamos enumerar todos los caminos.
 
-\textbf{Difusión y optimización.} La cascada independiente \cite{kempe} es una aplicación probabilística de BFS. El recorrido multiorigen permite comparar grupos de usuarios. La estrategia diversificada selecciona el vértice que cubre más vecinos aún no cubiertos; la voraz estima los usuarios nuevos que aporta una semilla en escenarios simulados. Utiliza bitsets para representar conjuntos alcanzables y calcular uniones. La variante temporal limita la distancia máxima de BFS a tres rondas. Son extensiones de los recorridos estudiados, no sustitutos de estos.
+\textbf{Difusión y optimización.} La cascada independiente \cite{kempe} es una aplicación probabilística de BFS. El recorrido multiorigen permite comparar grupos de usuarios. La estrategia diversificada selecciona el vértice que cubre más vecinos aún no cubiertos; la voraz estima cuántos usuarios nuevos aporta cada semilla en distintas simulaciones. Utiliza vectores de bits (bitsets) para representar los conjuntos alcanzables y unirlos de forma eficiente. La variante temporal limita la distancia máxima de BFS a tres rondas. Son extensiones de los recorridos estudiados, no sustitutos de estos.
 
 \textbf{Recomendación.} La afinidad se obtiene recorriendo caminos de longitud dos y tres en las listas del grafo bipartito. La similitud del coseno y la selección por puntuación son herramientas complementarias para aprovechar las relaciones del grafo.
 \begin{table}[H]\centering\caption{Complejidad temporal de las operaciones principales.}
@@ -153,12 +148,12 @@ Horizonte temporal & Optimizar alcance a tres rondas frente al final & 18.000\\\
 Total & Incluye semillas; realizaciones compartidas & 140.200\\\bottomrule
 \end{tabularx}
 \end{table}
-Las semillas pseudoaleatorias son fijas y se conservan en los scripts. Las estrategias comparten sorteos cuando se comparan sobre una misma realización, de modo que las diferencias no se deban a redes aleatorias distintas. Las 140.200 cascadas no son observaciones independientes: se reutilizan escenarios en comparaciones pareadas. Los intervalos de confianza que mostramos son aproximaciones a la incertidumbre Monte Carlo del modelo, no estimaciones de una población real.
+Las semillas pseudoaleatorias son fijas y se conservan en los scripts. Las estrategias comparten sorteos cuando se comparan sobre una misma realización, de modo que las diferencias no se deban a redes aleatorias distintas. Las 140.200 cascadas incluyen comparaciones sobre los mismos sorteos. Los intervalos de confianza indican aproximadamente cuánto pueden variar las medias por el azar de las simulaciones, no por el comportamiento de usuarios reales.
 \clearpage
 \subsection{Recomendación de vídeos cortos}
 KuaiRec proporciona la variable \texttt{watch\_ratio}, cociente entre tiempo de visualización y duración del vídeo. Consideramos positiva una interacción si este valor es al menos 1. Esto incluye visualizaciones completas y repetidas, pero no implica necesariamente satisfacción. Para los pesos positivos limitamos el cociente a 2 y lo almacenamos en centésimas.
 
-Dividimos de forma determinista los pares usuario--vídeo: 3.740.220 para entrenamiento y 936.350 para evaluación. Las 1.211.085 interacciones positivas de entrenamiento forman las aristas del grafo; 303.965 pares de prueba son positivos. Ninguna etiqueta de prueba interviene en las puntuaciones. Todos los recomendadores ordenan los mismos candidatos observados reservados, por lo que la tarea es recuperar preferencias ocultas, no predecir visualizaciones futuras. La división no es cronológica.
+Dividimos de forma determinista los pares usuario--vídeo: 3.740.220 para entrenamiento y 936.350 para evaluación. Las 1.211.085 interacciones positivas de entrenamiento forman las aristas del grafo; 303.965 pares de prueba son positivos. El algoritmo no conoce los resultados de prueba al calcular las puntuaciones. Todos los métodos ordenan los mismos vídeos reservados para la evaluación: comprobamos si aciertan preferencias que ya conocemos, no si predicen visualizaciones futuras. La división no es cronológica.
 \figura{D05_grafo_bipartito}{53mm}{Ejemplo sintético de recomendación por caminos usuario--vídeo--usuario--vídeo.}
 La popularidad de un vídeo es su grado en entrenamiento. En el método de afinidad binaria, dos usuarios se comparan según los vídeos positivos que comparten:
 \[ s(u,v)=\frac{|N(u)\cap N(v)|}{\sqrt{|N(u)|\,|N(v)|}}. \]
@@ -186,7 +181,7 @@ Máxima distancia finita & 8 & 7\\\bottomrule
 \end{table}
 En Facebook todos los usuarios pueden alcanzarse mutuamente. En Email el 21,47\por{} de los pares ordenados no tiene camino, pese a que 986 usuarios pertenecen a la misma componente débil. Su menor distancia media no significa mayor accesibilidad global: se calcula solo entre pares alcanzables. El contraste controlado de Email con su proyección, con $p=10\por$ y origen aleatorio, aumenta el alcance medio del 39,81\por{} al 50,50\por. Respaldamos H3 sin atribuir a la dirección todas las diferencias entre datasets.
 \figura{F08_rangos_centralidad}{56mm}{Rangos normalizados de grado e intermediación (F08). Un rango menor indica mayor centralidad.}
-La correlación de Spearman entre grado e intermediación es 0,788 en Facebook y 0,939 en Email. En Facebook coinciden solo 15 usuarios de los 100 primeros por ambas métricas, frente a 81 en Email. El usuario con ID original 58 tiene 12 conexiones, pero ocupa el noveno puesto en intermediación. No obstante, no supera de forma general el alcance de diez usuarios de igual grado; sí alcanza más usuarios en las primeras tres rondas en algunas configuraciones. H1 recibe respaldo parcial: las métricas estructurales aportan información diferente, pero no son una medida directa de influencia conductual.
+La correlación de Spearman entre grado e intermediación es 0,788 en Facebook y 0,939 en Email. En Facebook coinciden solo 15 usuarios de los 100 primeros por ambas métricas, frente a 81 en Email. El usuario con ID original 58 tiene 12 conexiones, pero ocupa el noveno puesto en intermediación. No obstante, no supera de forma general el alcance de diez usuarios de igual grado; sí alcanza más usuarios en las primeras tres rondas en algunas configuraciones. Esto apoya parcialmente H1: las centralidades nos dan información distinta sobre la posición de un usuario, pero no miden directamente su capacidad real de influir sobre otras personas.
 \clearpage
 \subsection{Eficiencia de la selección de semillas}
 \figura{F01_eficiencia_relativa}{106mm}{Factor de alcance medio frente a selección aleatoria (F01). Los ejes de probabilidad y factor son logarítmicos; la línea de referencia representa igualdad.}
@@ -208,14 +203,14 @@ Voraz, desde grafo cargado & 76,13\por & 1.420,604\\\bottomrule
 \end{table}
 La diversificación conserva alrededor del 93\por{} de la mejora del voraz sobre grado, con un tiempo de selección unas 66 veces menor que el voraz con candidatos preparados. Si incluimos la preparación completa, el contraste es aún mayor. En Email, para el mismo presupuesto y probabilidad, el voraz aporta 1,51 puntos porcentuales respecto a grado, mientras que diversificar aporta 0,29; por tanto la conveniencia depende de la red.
 
-Este resultado es importante desde la perspectiva de AED: la complejidad asintótica no basta para decidir qué algoritmo usar. Conviene tener en cuenta el beneficio marginal, la preparación reutilizable y el coste real. Las cifras de memoria de bitsets (3,16 MiB en Facebook y 0,61 MiB en Email) corresponden solo a las coberturas almacenadas, no al consumo total del programa.
+Este resultado es importante desde la perspectiva de AED: la complejidad asintótica no basta para decidir qué algoritmo usar. Conviene considerar cuánto mejora el resultado, qué cálculos se pueden reutilizar y cuánto tarda realmente cada método. Las cifras de memoria de bitsets (3,16 MiB en Facebook y 0,61 MiB en Email) corresponden solo a las coberturas almacenadas, no al consumo total del programa.
 \clearpage
 \subsection{Velocidad de propagación y exposición externa}
 En la difusión híbrida comparamos recomendar en la ronda 1, en la 5 o repartir 20 exposiciones entre las primeras cuatro rondas. Los destinatarios y sus sorteos de aceptación permanecen fijos al comparar el momento. Con una probabilidad de aceptación $q=50\por$ no todas las exposiciones activan al destinatario, y una exposición dirigida a un usuario ya informado también consume presupuesto.
 \figura{F04_velocidad_hibrida}{66mm}{Curvas medias de difusión híbrida (F04), origen aleatorio y $p=10\por$. Las rondas son pasos del modelo, no unidades de tiempo reales.}
 En Facebook, tras cinco rondas, la recomendación temprana alcanza el 43,44\por{} de los usuarios, frente al 11,90\por{} de la tardía: 3,65 veces más. Sin embargo, ambas tienen el mismo alcance final (73,56\por). En un grafo estático de arcos activos, este resultado se explica porque el conjunto final es la unión de los conjuntos alcanzables desde el origen y desde los destinatarios que aceptan. Cambiar el instante de activación modifica cuándo llegan los mensajes, no la unión final.
 
-La redundancia de las exposiciones también depende del momento. Para Email con origen popular y $p=10\por$, el 65,03\por{} de las exposiciones tardías se dirige a usuarios ya informados, frente al 3,13\por{} de las tempranas. No se ha implementado su reasignación adaptativa a usuarios nuevos. Si existiera un plazo de caducidad o si el objetivo fuera una alerta urgente, conseguir la misma audiencia mucho después no tendría el mismo valor.
+La redundancia de las exposiciones también depende del momento. Para Email con origen popular y $p=10\por$, el 65,03\por{} de las exposiciones tardías se dirige a usuarios ya informados, frente al 3,13\por{} de las tempranas. En este experimento los destinatarios se mantienen fijos para aislar el efecto del momento de recomendación. Si existiera un plazo de caducidad o si el objetivo fuera una alerta urgente, conseguir la misma audiencia mucho después no tendría el mismo valor.
 \clearpage
 \subsection{Recomendación: precisión y cobertura}
 \figura{F12_precision_cobertura}{64mm}{Precisión y cobertura de catálogo en KuaiRec (F12). Cada punto corresponde a un método y número de recomendaciones.}
@@ -230,58 +225,74 @@ Afinidad ponderada & 83,56\por & 393 & 11,81\por\\\bottomrule
 \end{table}
 Los métodos de afinidad superan al azar, respaldando H4, pero no superan a popularidad en precisión agregada. La afinidad ponderada recomienda 3,85 veces más vídeos distintos que popularidad, a cambio de 1,73 puntos porcentuales de precisión. El método binario amplía aún más la cobertura, aunque reduce la precisión. La mejora no es uniforme: ponderar mejora la precisión individual de 304 usuarios, la mantiene en 658 y la reduce en 449 respecto a popularidad.
 
-El equilibrio entre relevancia y variedad es una aplicación potencial a los sistemas de recomendación actuales. No basta con afirmar que un método personalizado es superior; se debe especificar qué métrica se optimiza. La cobertura de catálogo tampoco representa necesariamente diversidad temática.
+El equilibrio entre relevancia y variedad es una aplicación potencial a los sistemas de recomendación actuales. No basta con afirmar que un método personalizado es superior; se debe especificar qué métrica se optimiza. Recomendar más vídeos distintos tampoco significa necesariamente recomendar temas más variados.
 \clearpage
 \subsection{Concentración y retroalimentación}
 \figura{F14_deciles_popularidad}{72mm}{Exposición de vídeos según el grado en entrenamiento y relevancia de prueba por decil (F14). El decil 10 contiene los vídeos más populares.}
 Popularidad dirige todas sus recomendaciones al decil superior, frente al 97,29\por{} de afinidad ponderada y 68,26\por{} de afinidad binaria. Esta última descubre 495 vídeos distintos fuera del grupo superior con al menos un acierto. Los contenidos de mayor grado también muestran mayor relevancia observada en prueba; esto explica parcialmente el éxito de popularidad. No podemos identificar pequeños creadores por estas medidas, pues el grado corresponde a interacciones positivas del vídeo, no al número de seguidores del autor.
 \figura{F16_efecto_cuotas}{58mm}{Diferencias de brecha y suma de alcances de la cuota adaptativa respecto a la igualitaria (F16). Intervalos aproximados del 95\por.}
-En el experimento híbrido, dos contenidos comparten 20 exposiciones. La cuota igualitaria asigna diez a cada uno; la adaptativa asigna quince al que más crece en dos rondas y cinco al otro. Con $p=5\por$, en Facebook la brecha de alcance entre origen popular y aleatorio pasa de 1,70 a 9,32 puntos porcentuales; en Email de 2,70 a 9,78. La suma de los alcances disminuye 5,57 y 6,75 puntos, respectivamente (no mide usuarios únicos). La ventaja acumulativa puede ser contraproducente para el objetivo de alcance total bajo esta regla concreta. H5 depende de la política de exposición, no solo de la existencia del recomendador.
+En el experimento híbrido, dos contenidos comparten 20 exposiciones. La cuota igualitaria asigna diez a cada uno; la adaptativa asigna quince al que más crece en dos rondas y cinco al otro. Con $p=5\por$, en Facebook la brecha de alcance entre origen popular y aleatorio pasa de 1,70 a 9,32 puntos porcentuales; en Email de 2,70 a 9,78. La suma de los alcances disminuye 5,57 y 6,75 puntos, respectivamente (no mide usuarios únicos). Con esta regla, premiar al contenido que ya está teniendo éxito puede resultar contraproducente incluso si buscamos maximizar la suma de alcances. H5 depende de la política de exposición, no solo de la existencia del recomendador.
 \clearpage
 \subsection{Pérdida temporal del interés}
 Para acercar el modelo a contenidos de vigencia limitada, introducimos una probabilidad que decrece con la antigüedad de la publicación: $p(t)=p_0 2^{-(t-1)/h}$, donde $h$ es la semivida en rondas. La simulación utiliza los mismos sorteos por arco con umbrales decrecientes. Se evalúan interés constante, semivida de diez rondas y de tres rondas, y distintas probabilidades de aceptación externa.
 \figura{F18_decaimiento_temporal}{60mm}{Alcance final temprano y tardío para distintos ritmos de decaimiento (F18). $p_0=10\por$, $q=50\por$, veinte exposiciones.}
-Con interés constante no hay diferencia final. Con semivida de tres rondas, Facebook alcanza 34,44\por{} con recomendaciones tempranas y 15,35\por{} con tardías (2,24 veces). En Email los valores son 39,44\por{} y 21,12\por{} (1,87 veces). Una ventaja de velocidad puede transformarse en una ventaja de alcance si la relevancia disminuye con el tiempo. Los parámetros no se han calibrado con datos temporales reales de difusión.
+Con interés constante no hay diferencia final. Con semivida de tres rondas, Facebook alcanza 34,44\por{} con recomendaciones tempranas y 15,35\por{} con tardías (2,24 veces). En Email los valores son 39,44\por{} y 21,12\por{} (1,87 veces). Una ventaja de velocidad puede transformarse en una ventaja de alcance si la relevancia disminuye con el tiempo. Las semividas son valores elegidos para comparar distintos escenarios, no tiempos medidos en plataformas reales.
 \figura{F20_objetivo_horizonte}{56mm}{Alcance temprano y final de las estrategias al optimizar con un horizonte de tres rondas (F20), modelo constante.}
-Con $p=10\por$ y diez semillas en Facebook, el voraz temporal alcanza 62,61\por{} en tres rondas y el voraz final 12,34\por{} (5,07 veces). Sus alcances finales medios son 75,38\por{} y 75,53\por{}; la diferencia no es concluyente según el intervalo pareado. La diversificación también es competitiva (62,19\por{} en tres rondas). La función objetivo importa tanto como el algoritmo. Esta comparación usa el modelo constante, no el modelo con decaimiento; no medimos el coste específico de la variante temporal.
+Con $p=10\por$ y diez semillas en Facebook, el voraz temporal alcanza 62,61\por{} en tres rondas y el voraz final 12,34\por{} (5,07 veces). Sus alcances finales medios son 75,38\por{} y 75,53\por{}; la diferencia no es concluyente según el intervalo pareado. La diversificación también es competitiva (62,19\por{} en tres rondas). La función objetivo importa tanto como el algoritmo. En esta comparación mantenemos constante la probabilidad de transmisión para estudiar por separado el efecto de cambiar el objetivo del algoritmo.
 \clearpage
 \section{Código fuente y reproducibilidad}
-El proyecto está organizado en un único paquete de código, scripts, documentación y resultados de referencia. Los originales se mantienen aparte por tamaño y condiciones de distribución y se obtienen mediante las fuentes indicadas o se copian desde una carpeta que los contenga. No es necesario instalar Visual Studio Code ni aplicar las actualizaciones intermedias. Se recomienda Python 3.13, G++ compatible con C++17 y GNU Make (\texttt{mingw32-make} en Windows). El archivo de requisitos fija el entorno Python utilizado en la revisión Linux; el código no depende de rutas particulares.
-\subsection{Ejecución completa}
-Desde la carpeta que contiene \texttt{Makefile} y \texttt{reproducir.py}, en Windows PowerShell:
+El proyecto completo se encuentra en \href{https://github.com/Namzugocir/AED-Grafos-Difusion}{GitHub: AED-Grafos-Difusion}. El ZIP de entrega y la versión \texttt{v1.0} del repositorio contienen el código, la memoria, los resultados y las figuras de referencia. No es necesario descargar versiones anteriores ni instalar Git o LaTeX para ejecutar los experimentos.
+\subsection{Descarga e instalación}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item Descargar el proyecto completo desde la entrega o desde \href{https://github.com/Namzugocir/AED-Grafos-Difusion/releases}{Releases de GitHub (v1.0)} y descomprimirlo.
+\item Disponer de Python 3.13 (con pip y venv), G++ compatible con C++17 y GNU Make. En Windows utilizamos MSYS2 UCRT64; en el README se indica cómo instalar las herramientas si no están disponibles.
+\item Abrir una terminal en la carpeta que contiene \texttt{iniciar.py} y \texttt{Makefile} y ejecutar el comando correspondiente al sistema operativo.
+\end{enumerate}
+\textbf{Windows (PowerShell):}
 \begin{lstlisting}
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-entrega.txt
-.\.venv\Scripts\python.exe scripts/obtener_datos.py --descargar
-.\.venv\Scripts\python.exe reproducir.py
+py -3.13 iniciar.py --todo
 \end{lstlisting}
-En Linux, sustituir la creación del entorno por \texttt{python3.13 -m venv .venv} y el intérprete por \texttt{.venv/bin/python}. El lanzador selecciona automáticamente el comando Make según el sistema. Si ya se dispone de los siete archivos, copiarlos a \texttt{data/raw/} o ejecutar el script de datos con \texttt{--copiar CARPETA} en lugar de \texttt{--descargar}. El script valida el tamaño y SHA-256 de los originales y no sobrescribe un archivo incorrecto. Las páginas de las fuentes están verificadas; falta comprobar la descarga automática desde una instalación limpia.
+\textbf{Linux:}
+\begin{lstlisting}
+python3.13 iniciar.py --todo
+\end{lstlisting}
+El lanzador crea el entorno virtual, instala las dependencias, obtiene los datos que falten, comprueba su integridad, compila C++ y ejecuta las pruebas y todos los experimentos. Después compara los resultados y genera las gráficas. Hace falta conexión a Internet para las descargas. Los archivos originales (unos 416 MiB) se obtienen de SNAP y Zenodo; si ya se tienen, basta copiarlos sin descomprimir a \texttt{data/raw/}. El README también explica la opción \texttt{--datos CARPETA} y cómo obtener los archivos manualmente si una descarga falla.
 
-La ejecución completa realiza auditoría, preprocesamiento, compilación, ocho baterías de pruebas, experimentos, comparaciones y benchmarking; después genera las 21 figuras experimentales, los cinco diagramas y sus tablas. Los resultados regenerados tienen sufijo \texttt{\_local}; las referencias se conservan intactas. Si algún programa falla, el lanzador termina con error. Véase \texttt{README.md} para los comandos separados.
-\subsection{Verificación automática e independiente}
-Los comparadores contrastan archivos CSV y JSON completos, no solo los valores medios. Los valores flotantes se comparan con tolerancias cuando procede. Los tiempos de ejecución no se comparan por igualdad: se verifica la coherencia de las mediciones y de las coberturas calculadas. Las 16 tablas que alimentan las figuras se contrastan con sus referencias numéricas. No se exige igualdad de píxeles por las diferencias de renderizado y fuentes.
-\begin{lstlisting}
-.\.venv\Scripts\python.exe scripts/verificar_figuras.py --autoprueba
-.\.venv\Scripts\python.exe reproducir.py --independiente
-.\.venv\Scripts\python.exe reproducir.py --solo-figuras
-\end{lstlisting}
-El primer comando incluye una prueba negativa que altera deliberadamente un factor en una copia temporal; el verificador debe rechazarlo. El segundo ejecuta contrastes con NetworkX sobre grafos pequeños y los dos datasets sociales, así como una referencia matricial de 48 rankings de KuaiRec. Estas librerías son comprobaciones independientes, no el núcleo del trabajo. El tercero vuelve a generar las figuras a partir de resultados locales sin repetir las simulaciones. Las pruebas no constituyen una demostración formal de corrección para cualquier entrada.
+La reproducción en Windows desde una carpeta nueva, reutilizando los originales, ha tardado aproximadamente cinco minutos y medio. La duración puede variar según el equipo y las descargas. Al terminar se muestra \texttt{Estado: correcto}; en \texttt{results/ejecuciones/} se guardan el informe JSON y el registro completo. Si una operación falla, se indica el error y se detiene el proceso.
 \clearpage
+\subsection{Verificación automática e independiente}
+Una vez realizada la ejecución completa, podemos repetir las comprobaciones sin ejecutar de nuevo todas las simulaciones. En Windows:
+\begin{lstlisting}
+py -3.13 iniciar.py --verificar
+py -3.13 iniciar.py --independiente
+py -3.13 iniciar.py --figuras
+\end{lstlisting}
+En Linux se sustituye \texttt{py -3.13} por \texttt{python3.13}. Si ejecutamos el lanzador sin argumentos, aparece un menú con estas opciones y las pruebas C++.
+\begin{itemize}\setlength\itemsep{2pt}
+\item \texttt{--verificar}: compara los resultados locales CSV y JSON con las referencias, incluidas las 16 tablas de las figuras. Incluye una prueba que altera deliberadamente un dato en una copia temporal para comprobar que se detecta el error.
+\item \texttt{--independiente}: contrasta la estructura y las centralidades con NetworkX, además de 48 rankings de KuaiRec con una implementación matricial en NumPy. Estas bibliotecas se utilizan para comprobar el código, no para sustituir los algoritmos C++.
+\item \texttt{--figuras}: vuelve a generar las 21 gráficas y los cinco diagramas en PNG y SVG, y contrasta sus tablas. Los tiempos pueden variar entre equipos; tampoco se exige igualdad píxel a píxel.
+\end{itemize}
 \subsection{Comprobación manual}
-El profesor puede inspeccionar directamente los CSV de las cascadas, recomendaciones y tablas agregadas. Por ejemplo, para Facebook con $p=1\por$ y $k=1$, basta obtener las medias de la columna \texttt{alcance} de \texttt{influencia\_facebook\_local.csv} para las estrategias \texttt{voraz} y \texttt{aleatoria}. Su cociente debe ser aproximadamente 10,12. Para KuaiRec, en \texttt{recomendacion\_local.csv} se pueden filtrar los puestos 1--10 de cada método, calcular la media de \texttt{relevante} y contar los identificadores de vídeo distintos. La popularidad debe proporcionar una precisión de aproximadamente 85,29\por{} y 102 vídeos distintos. Así no es necesario confiar únicamente en los comparadores preparados por nosotros.
+Para comprobar los resultados sin utilizar nuestros comparadores, se pueden abrir directamente los CSV de las cascadas, las recomendaciones y las tablas. Por ejemplo, para Facebook con $p=1\por$ y $k=1$, basta obtener las medias de la columna \texttt{alcance} de \texttt{influencia\_facebook\_local.csv} para las estrategias \texttt{voraz} y \texttt{aleatoria}. Su cociente debe ser aproximadamente 10,12. Para KuaiRec, en \texttt{recomendacion\_local.csv} se pueden filtrar los puestos 1--10 de cada método, calcular la media de \texttt{relevante} y contar los identificadores de vídeo distintos. La popularidad debe proporcionar una precisión de aproximadamente 85,29\por{} y 102 vídeos distintos. Así no es necesario confiar únicamente en los comparadores preparados por nosotros.
 
-En \texttt{results/figuras/tanda1/} a \texttt{tanda5/} se guardan las imágenes PNG a 300 ppp y los SVG, además de las tablas que alimentan las figuras. Los identificadores Fxx/Dxx permiten compararlas con las imágenes de \texttt{results/referencia\_figuras/}. Las cifras de tiempo y la figura F11 del PDF corresponden al equipo de referencia Linux; las mediciones locales pueden ser diferentes. El archivo \texttt{docs/Memoria\_AED.md} conserva la metodología detallada y el registro de versiones. El código completo está en el ZIP, no se reproduce íntegramente en el PDF.
+En \texttt{results/figuras/tanda1/} a \texttt{tanda5/} se guardan las imágenes PNG a 300 ppp y los SVG, además de las tablas que alimentan las figuras. Los identificadores Fxx/Dxx permiten compararlas con las imágenes de \texttt{results/referencia\_figuras/}. Las cifras de tiempo y la figura F11 del PDF corresponden al equipo de referencia Linux; las mediciones locales pueden ser diferentes. El archivo \texttt{docs/Memoria\_AED.md} conserva la metodología detallada y el registro de versiones. El código completo se entrega en el ZIP y puede consultarse también en GitHub.
+\clearpage
 \section{Informe de desarrollo}
 \subsection{Reparto del trabajo y dificultades}
-El desarrollo se organizó en fases: selección y auditoría de datos, implementación del TAD y recorridos, centralidades, difusión, maximización de influencia, recomendación, modelo híbrido y análisis. Se establecieron referencias numéricas en Linux y se reprodujeron las versiones sucesivas en Windows. Entre las dificultades principales estuvieron el formato de los archivos originales, la elección de una partición de evaluación sin fuga de etiquetas, la comparación reproducible de sorteos y el equilibrio entre complejidad y coste computacional.
+Hemos organizado el desarrollo en distintas fases, comenzando por la elección del tema y de los datos, continuando con los algoritmos y terminando con los experimentos y el análisis de los resultados.
 
-La contribución documentada de Guzmán Rico Chazarra incluye la elección y orientación del tema, la revisión de las decisiones experimentales, la preparación del entorno de Windows, la ejecución local de las versiones y la propuesta de estudiar velocidad, pérdida de interés, coste y aplicaciones a vídeos cortos. Se dispone de salidas detalladas de las primeras versiones y confirmaciones de coincidencia en las posteriores; faltan los registros detallados de las últimas tandas y del benchmark Windows.
+Ambos, Guzmán Rico Chazarra e Iván María Quereda Herrero, hemos participado en las decisiones generales del proyecto, la elección del problema, la revisión de las partes importantes del código y el seguimiento de la metodología. También hemos contrastado los resultados en nuestro entorno de trabajo en Visual Studio Code, seleccionado los resultados que consideramos más interesantes y participado en la revisión y redacción de la memoria.
 
-\pend{confirmar el segundo integrante y describir sus aportaciones reales, así como revisar conjuntamente el código y los resultados. No se traslada el reparto de la práctica anterior ni se inventan horas de dedicación.}
+Guzmán se ha encargado además de preparar el entorno de desarrollo y proponer la ampliación del estudio para considerar la velocidad de difusión, el coste computacional y la pérdida de interés por los contenidos.
+
+Entre las principales dificultades estuvo encontrar datos que nos permitieran estudiar las redes sociales y la recomendación de vídeos sin conocer los algoritmos internos de las plataformas. También tuvimos que prestar atención a la preparación de los datos, a que las comparaciones utilizasen los mismos sorteos y a que los resultados obtenidos en Linux se reprodujeran en Windows. Para ello fuimos comprobando las distintas versiones antes de continuar con las siguientes fases.
 \subsection{Uso de herramientas de inteligencia artificial}
-En esta actividad el uso de IA generativa está permitido y fomentado por el enunciado, siempre que quede documentado y que los alumnos comprendan el trabajo. Utilizamos ChatGPT de manera extensa, no solo como asistente para dudas: propuso datasets, diseños y alternativas algorítmicas; generó gran parte del código C++ y Python, las pruebas, el preprocesamiento, la automatización y las visualizaciones; ejecutó experimentos en Linux y preparó la documentación y el borrador LaTeX. Los alumnos deben revisar y comprender el código, explicar las decisiones y reproducir los experimentos. Las validaciones locales, los contrastes independientes y las pruebas negativas ayudan a detectar errores, pero no eliminan la necesidad de revisión humana.
+En esta actividad hemos utilizado ChatGPT de manera mucho más extensa que en las prácticas anteriores. Nos ha ayudado a buscar datos, plantear distintas líneas de investigación y proponer alternativas algorítmicas. Ha generado gran parte del código C++ y Python, las pruebas, el preprocesamiento, los scripts de experimentación y las gráficas. También ha ejecutado y analizado experimentos en Linux y nos ha ayudado con la documentación y el borrador en LaTeX.
 
-La memoria técnica registra decisiones y limitaciones. No atribuimos a los alumnos el código generado principalmente por IA. Antes de entregar se completará la revisión de comprensión y las aportaciones individuales.
+Por nuestra parte, hemos revisado las secciones de código que contienen las partes importantes, pero sobre todo hemos prestado especial atención a la metodología: entender cómo funcionan los algoritmos, por qué se han elegido las estructuras de datos, cómo se han realizado las comparaciones y qué conclusiones podemos extraer. Hemos contrastado los resultados localmente y revisado las decisiones del proyecto a medida que avanzaba.
+
+La IA nos ha permitido abordar un problema más amplio y cercano a una aplicación real de lo que habríamos podido desarrollar en el mismo tiempo sin estas herramientas. Hemos conservado el registro técnico del desarrollo, el código y las pruebas para que se pueda revisar el trabajo realizado.
 \clearpage
 \section{Conclusiones y valoraciones}
 El trabajo muestra la utilidad de los algoritmos de grafos del temario para modelar problemas de difusión y recomendación. Las listas de adyacencia y los recorridos BFS/DFS permiten caracterizar las redes, medir la alcanzabilidad y simular la propagación. Las ampliaciones, como Brandes y la cobertura voraz, se apoyan en estas herramientas para resolver preguntas adicionales.
@@ -293,13 +304,26 @@ En KuaiRec, la afinidad supera al azar y permite descubrir más contenidos que p
 Una campaña informativa podría buscar participantes con audiencias complementarias y priorizar el alcance temprano cuando el mensaje pierde relevancia. Un recomendador podría combinar afinidad, calidad estimada, diversidad y saturación de exposición, en lugar de utilizar exclusivamente la popularidad. Estas son hipótesis de diseño motivadas por nuestros experimentos, no instrucciones para garantizar viralidad en TikTok o Shorts. Las plataformas explican públicamente que utilizan diversas señales de interacción y visualización \cite{tiktok,youtube}; no conocemos sus pesos, reglas de distribución ni efectos causales de la rapidez inicial.
 
 Las redes disponibles son muestras de relaciones, no registros de cascadas reales. La probabilidad uniforme, el decaimiento y la aceptación externa son parámetros experimentales; no contemplamos atención limitada ni diferencias de afinidad por arista. KuaiRec permite evaluar preferencias ocultas en una muestra casi completa, no reproducir un recomendador comercial dinámico. Un estudio futuro podría incorporar tiempos reales, impresiones, retransmisiones y señales de satisfacción para calibrar un modelo con probabilidades heterogéneas. No extrapolamos los tiempos medidos ni las cifras de alcance a redes industriales.
+\clearpage
 \subsection{Valoraciones personales}
-\pend{Guzmán: redactar una valoración personal breve sobre los algoritmos estudiados, el aprendizaje y las dificultades del uso de IA.}\par
-\pend{Segundo integrante: añadir su propia valoración y revisión del trabajo.}
+\subsubsection*{Guzmán Rico Chazarra}
+En lo personal, esta actividad me ha parecido especialmente interesante, tanto por el tema que hemos elegido como por la posibilidad de utilizar la inteligencia artificial de una forma mucho más abierta que en las prácticas anteriores.
+
+Creo que una de las principales ventajas de utilizar la IA es que nos permite abordar problemas bastante más complejos y cercanos a situaciones reales. En nuestro caso hemos podido estudiar cuestiones relacionadas con las redes sociales, la difusión de información y los sistemas de recomendación que difícilmente habríamos podido tratar con tanto detalle en una práctica convencional.
+
+Sin embargo, considero que esto también tiene una parte negativa. Aunque hemos dedicado tiempo a entender los algoritmos y la metodología, evidentemente no se aprende a implementar un algoritmo de la misma forma cuando lo haces tú desde cero que cuando dispones de una herramienta que puede generar gran parte del código. En menos horas podemos obtener una visión más general del problema, pero el aprendizaje de la propia implementación es menos profundo. Me parece una pena en cierto modo, puesto que el tema de grafos me ha resultado especialmente interesante.
+
+Aun así, estoy bastante satisfecho con el resultado. Me ha parecido una actividad entretenida y una forma diferente de aplicar lo que hemos visto en teoría. Creo que lo ideal sería combinar las prácticas en las que implementamos nosotros mismos los algoritmos con actividades como esta, que nos permiten investigar y resolver problemas más amplios y acercarnos a lo que puede ser nuestro futuro entorno laboral.
+\subsubsection*{Iván María Quereda Herrero}
+Esta actividad me ha parecido una forma interesante de aplicar los algoritmos de grafos a un problema que tiene bastante relación con situaciones que vemos habitualmente, como la difusión de publicaciones en redes sociales o la recomendación de vídeos.
+
+Una de las partes que más me ha interesado ha sido comprobar cómo, utilizando los mismos datos, podemos obtener resultados diferentes dependiendo del algoritmo y del objetivo que queremos conseguir. No siempre el algoritmo más complejo es el que ofrece la mejor solución, y en algunos casos una alternativa bastante más sencilla consigue resultados similares en mucho menos tiempo.
+
+Respecto al uso de la inteligencia artificial, creo que ha sido una herramienta muy útil. Nos ha permitido centrarnos más en plantear experimentos, comparar resultados y entender las conclusiones, en lugar de dedicar la mayor parte del tiempo a escribir código y resolver errores. Por otro lado, considero importante seguir realizando prácticas en las que tengamos que implementar los algoritmos por nuestra cuenta, ya que es una parte fundamental del aprendizaje.
+
+En general, estoy satisfecho con el trabajo y con haber utilizado los grafos para estudiar un problema diferente a los ejercicios habituales de AED.
 \clearpage
 \begin{thebibliography}{9}
-\bibitem{enunciado} AED I, Universidad de Murcia. \emph{Actividad del tema 4. Grafos. Hoja de descripción de la actividad}, curso 2026/27, pp. 1--2.
-\bibitem{teoria} AED I, Universidad de Murcia. \emph{Tema 4: Grafos}, material de teoría, grupo 3, curso 2026/27. Apartados de representación, recorridos, componentes, Warshall y articulaciones.
 \bibitem{facebook} J. McAuley y J. Leskovec. Learning to Discover Social Circles in Ego Networks. \emph{NIPS}, 2012. Dataset SNAP: \url{https://snap.stanford.edu/data/ego-Facebook.html}.
 \bibitem{email} H. Yin, A. R. Benson, J. Leskovec y D. F. Gleich. Local Higher-order Graph Clustering. \emph{KDD}, 2017. Dataset Email-Eu-core (SNAP): \url{https://snap.stanford.edu/data/email-Eu-core.html}.
 \bibitem{kuairec} C. Gao et al. KuaiRec: A Fully-Observed Dataset and Insights for Evaluating Recommender Systems. \emph{CIKM}, 2022, pp. 540--550. \url{https://doi.org/10.1145/3511808.3557220}. Sitio del proyecto: \url{https://kuairec.com/}. Archivos usados: \url{https://zenodo.org/records/18164998}.
