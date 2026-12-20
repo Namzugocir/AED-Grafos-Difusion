@@ -10,7 +10,7 @@
 \setlength{\parskip}{4pt}
 \renewcommand{\arraystretch}{1.16}
 \setcounter{tocdepth}{1}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small AED I · Actividad del tema 4}\fancyhead[R]{\small Curso 2026/27}\fancyfoot[C]{\thepage}\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small AED I $\cdot$ Actividad del tema 4}\fancyhead[R]{\small Curso 2026/27}\fancyfoot[C]{\thepage}\setlength{\headheight}{15pt}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single,rulecolor=\color{black!20},showstringspaces=false}
 \newcommand{\figura}[3]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figuras/#1.png}\caption{#3}\end{figure}}
 \newcommand{\por}{\ensuremath{\,\text{\%}}}
@@ -18,7 +18,7 @@
 \begin{titlepage}
 \centering
 {\large Algoritmos y Estructuras de Datos I\par}
-{\normalsize Curso académico 2026/2027 · Actividad del tema 4\par}
+{\normalsize Curso académico 2026/2027 $\cdot$ Actividad del tema 4\par}
 \vfill
 {\color{azul}\rule{\linewidth}{1.2pt}\par}
 \vspace{8mm}
@@ -34,7 +34,7 @@ Iván María Quereda Herrero\par
 \vspace{7mm}
 DTIE de Matemáticas e Ingeniería Informática\\
 \vfill
-{\large Práctica de grafos · Diciembre de 2026\par}
+{\large Práctica de grafos $\cdot$ Diciembre de 2026\par}
 \end{titlepage}
 \tableofcontents
 \vspace{6mm}
@@ -241,24 +241,25 @@ Con interés constante no hay diferencia final. Con semivida de tres rondas, Fac
 Con $p=10\por$ y diez semillas en Facebook, el voraz temporal alcanza 62,61\por{} en tres rondas y el voraz final 12,34\por{} (5,07 veces). Sus alcances finales medios son 75,38\por{} y 75,53\por{}; la diferencia no es concluyente según el intervalo pareado. La diversificación también es competitiva (62,19\por{} en tres rondas). La función objetivo importa tanto como el algoritmo. En esta comparación mantenemos constante la probabilidad de transmisión para estudiar por separado el efecto de cambiar el objetivo del algoritmo.
 \clearpage
 \section{Código fuente y reproducibilidad}
-El proyecto completo se encuentra en \href{https://github.com/Namzugocir/AED-Grafos-Difusion}{GitHub: AED-Grafos-Difusion}. El ZIP de entrega y la versión \texttt{v1.0} del repositorio contienen el código, la memoria, los resultados y las figuras de referencia. No es necesario descargar versiones anteriores ni instalar Git o LaTeX para ejecutar los experimentos.
+El proyecto completo se encuentra en \href{https://github.com/Namzugocir/AED-Grafos-Difusion}{GitHub: AED-Grafos-Difusion}. El ZIP de entrega contiene el código, la memoria, los resultados y las figuras de referencia. No es necesario instalar Git, VS Code o LaTeX para ejecutar los experimentos.
 \subsection{Descarga e instalación}
-\begin{enumerate}\setlength\itemsep{2pt}
-\item Descargar el proyecto completo desde la entrega o desde \href{https://github.com/Namzugocir/AED-Grafos-Difusion/releases}{Releases de GitHub (v1.0)} y descomprimirlo.
-\item Disponer de Python 3.13 (con pip y venv), G++ compatible con C++17 y GNU Make. En Windows utilizamos MSYS2 UCRT64; en el README se indica cómo instalar las herramientas si no están disponibles.
-\item Abrir una terminal en la carpeta que contiene \texttt{iniciar.py} y \texttt{Makefile} y ejecutar el comando correspondiente al sistema operativo.
-\end{enumerate}
+Descargar el proyecto completo desde la entrega o desde \href{https://github.com/Namzugocir/AED-Grafos-Difusion/releases}{Releases de GitHub}, descomprimirlo y abrir una terminal en la carpeta que contiene \texttt{iniciar.py} y \texttt{Makefile}.
+
+\textbf{Linux (instalación y ejecución automáticas):}
+\begin{lstlisting}
+bash instalar_linux.sh
+\end{lstlisting}
+El instalador muestra qué herramientas y paquetes necesita y pide confirmación. Si faltan G++ o GNU Make, solicita su instalación mediante el gestor del sistema. Si no hay un entorno Python 3.13 válido, utiliza uv para obtener Python y pip en un entorno aislado dentro del proyecto, sin sustituir el Python del sistema. Después instala las bibliotecas con las versiones de \texttt{requirements-entrega.txt} y ejecuta la práctica. Con \texttt{--solo-instalar} puede preparar el entorno sin descargar datos ni ejecutar experimentos.
+
 \textbf{Windows (PowerShell):}
 \begin{lstlisting}
 py -3.13 iniciar.py --todo
 \end{lstlisting}
-\textbf{Linux:}
-\begin{lstlisting}
-python3.13 iniciar.py --todo
-\end{lstlisting}
-El lanzador crea el entorno virtual, instala las dependencias, obtiene los datos que falten, comprueba su integridad, compila C++ y ejecuta las pruebas y todos los experimentos. Después compara los resultados y genera las gráficas. Hace falta conexión a Internet para las descargas. Los archivos originales (unos 416 MiB) se obtienen de SNAP y Zenodo; si ya se tienen, basta copiarlos sin descomprimir a \texttt{data/raw/}. El README también explica la opción \texttt{--datos CARPETA} y cómo obtener los archivos manualmente si una descarga falla.
+En Windows se requiere Python 3.13 con pip y venv, G++ compatible con C++17 y GNU Make (MSYS2 UCRT64). El \href{https://github.com/Namzugocir/AED-Grafos-Difusion/blob/main/docs/INSTALACION.md}{manual de instalación} (\texttt{docs/INSTALACION.md}) detalla qué se necesita, cómo instalarlo manualmente en ambos sistemas y cómo resolver los errores más comunes. En Linux también se puede seguir el manual en lugar de utilizar el instalador automático.
 
-La reproducción en Windows desde una carpeta nueva, reutilizando los originales, ha tardado aproximadamente cinco minutos y medio. La duración puede variar según el equipo y las descargas. Al terminar se muestra \texttt{Estado: correcto}; en \texttt{results/ejecuciones/} se guardan el informe JSON y el registro completo. Si una operación falla, se indica el error y se detiene el proceso.
+En ambos casos se comprueba la integridad de los datos, se compila, se ejecutan las pruebas y todos los experimentos, se comparan los resultados y se generan las gráficas. Hace falta conexión a Internet para las descargas. Los originales (unos 416 MiB) se obtienen de SNAP y Zenodo; si ya se tienen, basta copiarlos sin descomprimir a \texttt{data/raw/}. El manual explica también la opción \texttt{--datos CARPETA} y aporta enlaces individuales de descarga.
+
+La reproducción en Windows desde una carpeta nueva, reutilizando los originales, ha tardado aproximadamente cinco minutos y medio. La duración puede variar según el equipo y las descargas. Al terminar se muestra \texttt{Estado: correcto}; en \texttt{results/ejecuciones/} se guardan los informes JSON y registros. Si falla un paso, se detiene el proceso.
 \clearpage
 \subsection{Verificación automática e independiente}
 Una vez realizada la ejecución completa, podemos repetir las comprobaciones sin ejecutar de nuevo todas las simulaciones. En Windows:
@@ -267,7 +268,7 @@ py -3.13 iniciar.py --verificar
 py -3.13 iniciar.py --independiente
 py -3.13 iniciar.py --figuras
 \end{lstlisting}
-En Linux se sustituye \texttt{py -3.13} por \texttt{python3.13}. Si ejecutamos el lanzador sin argumentos, aparece un menú con estas opciones y las pruebas C++.
+En Linux se sustituye \texttt{py -3.13} por \texttt{.venv/bin/python}. Si ejecutamos el lanzador sin argumentos, aparece un menú con estas opciones y las pruebas C++.
 \begin{itemize}\setlength\itemsep{2pt}
 \item \texttt{--verificar}: compara los resultados locales CSV y JSON con las referencias, incluidas las 16 tablas de las figuras. Incluye una prueba que altera deliberadamente un dato en una copia temporal para comprobar que se detecta el error.
 \item \texttt{--independiente}: contrasta la estructura y las centralidades con NetworkX, además de 48 rankings de KuaiRec con una implementación matricial en NumPy. Estas bibliotecas se utilizan para comprobar el código, no para sustituir los algoritmos C++.

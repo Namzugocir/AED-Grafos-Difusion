@@ -20,7 +20,8 @@ MENU = {'1': ('todo', 'Instalar y reproducir todo'),
         '3': ('figuras', 'Regenerar gráficas desde resultados locales'),
         '4': ('verificar', 'Verificar resultados automáticamente'),
         '5': ('independiente', 'Ejecutar comprobaciones independientes'),
-        '6': ('referencias', 'Consultar resultados de referencia')}
+        '6': ('referencias', 'Consultar resultados de referencia'),
+        '7': ('preparar', 'Instalar y comprobar dependencias, sin ejecutar experimentos')}
 
 class Informe:
     def __init__(self, modo):
@@ -98,20 +99,43 @@ def herramientas(informe):
     return make
 
 
+def ayuda_entorno():
+    if os.name == 'nt':
+        return ('Consulte docs/INSTALACION.md (Windows), instale Python 3.13 con pip y '
+                'renombre .venv si está incompleta.')
+    return 'Ejecute bash instalar_linux.sh --solo-instalar o siga docs/INSTALACION.md.'
+
+
+def comprobar_entorno_virtual(py):
+    # Detecta también un intérprete que existe pero carece de pip (p. ej. ensurepip falló).
+    codigo = ('import sys, ssl, ctypes, bz2, lzma, sqlite3; '
+              'raise SystemExit(0 if sys.version_info[:2] == (3,13) '
+              'and sys.prefix != sys.base_prefix else 1)')
+    try:
+        if subprocess.run([str(py), '-I', '-c', codigo], capture_output=True).returncode:
+            raise RuntimeError('El .venv existente no es un entorno Python 3.13 completo. ' + ayuda_entorno())
+        if subprocess.run([str(py), '-I', '-m', 'pip', '--version'], capture_output=True).returncode:
+            raise RuntimeError('El .venv existente no tiene pip y puede estar incompleto. ' + ayuda_entorno())
+    except OSError as e:
+        raise RuntimeError('No se puede utilizar el intérprete de .venv. ' + ayuda_entorno()) from e
+
+
 def entorno(informe, actual=False):
     if sys.version_info[:2] != (3,13):
-        raise RuntimeError('Use Python 3.13: py -3.13 iniciar.py en Windows, python3.13 iniciar.py en Linux.')
+        raise RuntimeError('Se requiere Python 3.13. ' + ayuda_entorno())
     if actual:
         py = Path(sys.executable)
     else:
         carpeta = ROOT / '.venv'
         py = carpeta / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
         if not py.is_file():
-            if carpeta.exists(): raise RuntimeError('.venv existe pero no contiene un intérprete válido; renómbrela y vuelva a ejecutar.')
-            informe.ejecutar('Crear entorno virtual', [sys.executable,'-m','venv',carpeta])
-        r = subprocess.run([str(py),'-c','import sys; print(sys.version_info[:2]); print(sys.prefix != sys.base_prefix)'],capture_output=True,text=True,check=True)
-        if r.stdout.splitlines()!=['(3, 13)','True']:
-            raise RuntimeError('El .venv existente no es un entorno Python 3.13 válido. Renómbrelo y vuelva a ejecutar.')
+            if carpeta.exists() or carpeta.is_symlink():
+                raise RuntimeError('.venv existe pero no contiene un intérprete válido. ' + ayuda_entorno())
+            try:
+                informe.ejecutar('Crear entorno virtual', [sys.executable,'-m','venv',carpeta])
+            except RuntimeError as e:
+                raise RuntimeError('No se pudo crear .venv con pip. ' + ayuda_entorno()) from e
+        comprobar_entorno_virtual(py)
     codigo = 'import importlib.metadata as m,json; print(json.dumps({x.metadata["Name"].lower():x.version for x in m.distributions()}))'
     def versiones():
         r=subprocess.run([str(py),'-c',codigo],capture_output=True,text=True,check=True)
@@ -125,6 +149,7 @@ def entorno(informe, actual=False):
         instaladas = versiones()
         if any(instaladas.get(n)!=v for n,v in requeridas.items()): raise RuntimeError('Las dependencias instaladas no coinciden con las requeridas.')
     if not actual: informe.ejecutar('Comprobar dependencias (pip check)',[py,'-m','pip','check'])
+    informe.ejecutar('Comprobar importación de bibliotecas', [py, '-I', '-c', 'import numpy, pandas, matplotlib, networkx; print("OK: bibliotecas importadas")'])
     informe.datos['herramientas']['python_proyecto'] = subprocess.check_output([str(py),'--version'],text=True).strip()
     informe.datos['dependencias'] = {n:instaladas[n] for n in requeridas}
     informe.datos['entorno_actual'] = actual
@@ -191,13 +216,15 @@ def main():
         return 0
     informe=Informe(modo)
     try:
-        make=herramientas(informe) if modo in ('todo','pruebas') else None
+        make=herramientas(informe) if modo in ('todo','pruebas','preparar') else None
         if modo=='pruebas':
             informe.ejecutar('Compilar y ejecutar pruebas C++',[make,'-B','all','test'])
         else:
-            if modo!='todo': exigir_resultados_locales()
+            if modo not in ('todo','preparar'): exigir_resultados_locales()
             py=entorno(informe,a.entorno_actual)
-            if modo=='todo':
+            if modo=='preparar':
+                informe.mensaje('Entorno preparado. No se han descargado datos ni ejecutado experimentos.')
+            elif modo=='todo':
                 args=['--copiar',str(a.datos.resolve())] if a.datos else [] if a.sin_descarga else ['--descargar']
                 script(informe,py,'obtener_datos.py',*args)
                 informe.ejecutar('Reproducción completa',[py,'-u',ROOT/'reproducir.py','--make',make])

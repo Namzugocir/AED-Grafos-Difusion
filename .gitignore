@@ -31,3 +31,7 @@ data/processed/*
 /results/figuras/
 /results/ejecuciones/
 *.part
+
+# Instalador Linux: herramientas locales y copias de recuperación
+/.herramientas/
+/.venv-anterior-*/

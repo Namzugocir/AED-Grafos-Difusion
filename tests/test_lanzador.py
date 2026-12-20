@@ -36,6 +36,38 @@ class LanzadorTest(unittest.TestCase):
         with patch('shutil.which',return_value=None):
             with self.assertRaisesRegex(RuntimeError,'No se encuentran en PATH'): iniciar.herramientas(None)
 
+    def test_entorno_incompleto_sin_pip(self):
+        from types import SimpleNamespace
+        with patch.object(iniciar.subprocess, 'run', side_effect=[SimpleNamespace(returncode=0), SimpleNamespace(returncode=1)]) as run:
+            with self.assertRaisesRegex(RuntimeError, 'no tiene pip'):
+                iniciar.comprobar_entorno_virtual(Path('python-prueba'))
+            self.assertEqual(run.call_args.args[0][-2:], ['pip', '--version'])
+
+    def test_entorno_version_o_interprete_invalido(self):
+        from types import SimpleNamespace
+        with patch.object(iniciar.subprocess, 'run', return_value=SimpleNamespace(returncode=1)):
+            with self.assertRaisesRegex(RuntimeError, 'Python 3.13 completo'):
+                iniciar.comprobar_entorno_virtual(Path('python-prueba'))
+        with patch.object(iniciar.subprocess, 'run', side_effect=OSError('no executable')):
+            with self.assertRaisesRegex(RuntimeError, 'No se puede utilizar'):
+                iniciar.comprobar_entorno_virtual(Path('python-prueba'))
+
+    def test_preparar_no_descarga_ni_simula(self):
+        with tempfile.TemporaryDirectory() as t, patch.object(iniciar, 'RESULTS', Path(t)), \
+             patch.object(sys, 'argv', ['iniciar.py', '--preparar']), \
+             patch.object(iniciar, 'herramientas', return_value='make'), \
+             patch.object(iniciar, 'entorno', return_value=Path(sys.executable)) as entorno, \
+             patch.object(iniciar, 'exigir_resultados_locales') as exigir, \
+             patch.object(iniciar, 'script') as script, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(iniciar.main(), 0)
+            entorno.assert_called_once()
+            exigir.assert_not_called()
+            script.assert_not_called()
+            informe = json.loads(next((Path(t) / 'ejecuciones').glob('*.json')).read_text())
+            self.assertEqual(informe['estado'], 'correcto')
+            self.assertEqual(informe['modo'], 'preparar')
+            self.assertEqual(informe['pasos'], [])
+
     def test_descarga_verificada_y_reutilizacion(self):
         contenido=b'original de prueba'; nombre='prueba.zip'
         meta={nombre:{'bytes':len(contenido),'sha256':hashlib.sha256(contenido).hexdigest()}}

@@ -2,61 +2,51 @@
 
 **Guzmán Rico Chazarra e Iván María Quereda Herrero** · AED I · 2026/27.
 
-**[Memoria (PDF)](memoria/memoria.pdf) · [Descarga del proyecto v1.0](https://github.com/Namzugocir/AED-Grafos-Difusion/releases) · [Figuras de referencia](results/referencia_figuras/)**
+**[Memoria (PDF)](memoria/memoria.pdf) · [Descarga del proyecto](https://github.com/Namzugocir/AED-Grafos-Difusion/releases) · [Figuras de referencia](results/referencia_figuras/)**
 
-## 1. Antes de empezar
+## 1. Descarga y preparación
 
-1. Descargar el ZIP del proyecto completo desde la entrega o la Release `v1.0` de GitHub. No hace falta instalar Git.
-2. Descomprimir el ZIP y abrir una terminal en la carpeta que contiene `iniciar.py` y `Makefile`.
-3. Comprobar los requisitos indicados abajo. Si ya están instalados, pasar directamente al apartado 2.
+Descargar el ZIP completo de la entrega o desde [Releases](https://github.com/Namzugocir/AED-Grafos-Difusion/releases), descomprimirlo y abrir una terminal en la carpeta que contiene `iniciar.py` y `Makefile`. No hace falta instalar Git, VS Code o LaTeX.
 
-Requisitos del sistema (solo si faltan, se instalan una vez):
+**[Manual de instalación paso a paso: qué se instala, cómo hacerlo manualmente en Linux y Windows, y cómo solucionar errores](docs/INSTALACION.md).** Las dos vías de Linux preparan el mismo Python 3.13 y las mismas versiones de las bibliotecas. Se recomienda una conexión a Internet y 4 GiB libres para la preparación y los datos.
 
-- Python 3.13, con `venv` y `pip` ([descarga](https://www.python.org/downloads/)).
-- G++ compatible con C++17 y GNU Make, disponibles en PATH. En Windows, se pueden instalar con MSYS2 UCRT64; en la terminal UCRT64: `pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make`. Añadir la carpeta `ucrt64/bin` de la instalación a PATH y abrir una terminal nueva. En Debian/Ubuntu, el paquete `build-essential` proporciona G++ y Make; instalar también Python 3.13 y su soporte `venv` si faltan.
-- Conexión a Internet para instalar las dependencias y descargar los datos (salvo que ya estén disponibles), y al menos 2 GB libres.
+## 2. Reproducción
 
-VS Code, Git, GitHub Desktop y LaTeX no son necesarios para reproducir los experimentos. El lanzador no instala herramientas del sistema ni modifica PATH.
+### Linux: instalación y ejecución automáticas
 
-En Windows se puede comprobar la instalación desde PowerShell con `py -3.13 --version`, `g++ --version` y `mingw32-make --version`. En Linux, con `python3.13 --version`, `g++ --version` y `make --version`. Para MSYS2: [instalación oficial](https://www.msys2.org/).
+```bash
+bash instalar_linux.sh
+```
 
-## 2. Reproducción en un comando
+El script muestra las herramientas y paquetes que va a instalar y pide confirmación. Si faltan G++ o GNU Make usa el gestor de paquetes del sistema. Si no hay un entorno Python 3.13 completo, utiliza uv para obtener uno con pip aislado dentro del proyecto, sin cambiar el Python global. Reutiliza un `.venv` correcto y aparta uno incompleto sin borrarlo. Después instala las bibliotecas, obtiene y comprueba los datos, compila, ejecuta las pruebas y los experimentos, contrasta los resultados y genera las figuras.
 
-**Windows (PowerShell):**
+Si solo se quiere preparar el entorno, usar `bash instalar_linux.sh --solo-instalar`. Para una instalación sin el instalador, seguir el [manual](docs/INSTALACION.md#3-linux-instalación-manual-paso-a-paso). Una vez preparado, todos los comandos Python se ejecutan mediante `.venv/bin/python`.
+
+### Windows (PowerShell)
+
+Seguir las instrucciones de Windows del [manual](docs/INSTALACION.md#4-windows-instalación-manual-powershell): Python 3.13 con pip y venv, G++ C++17 y GNU Make (MSYS2 UCRT64). Después:
 
 ```powershell
 py -3.13 iniciar.py --todo
 ```
 
-**Linux:**
-
-```bash
-python3.13 iniciar.py --todo
-```
-
-El lanzador comprueba herramientas, crea `.venv` si falta, instala las dependencias fijadas, obtiene los siete archivos originales que falten, valida su SHA-256, compila, ejecuta las pruebas y todos los experimentos, compara los resultados y genera las figuras. Al finalizar muestra el estado real de ejecución y guarda un informe JSON y un registro de texto en `results/ejecuciones/`. Si falla un paso, devuelve un código distinto de cero, conserva el registro y no anuncia éxito.
-
-En nuestra ejecución en Windows desde una carpeta nueva, con los datos ya descargados, la reproducción tardó aproximadamente 5 minutos y medio, incluyendo la instalación de las dependencias Python. Las descargas de los datos y las diferencias de hardware pueden aumentar la duración.
-
-También puede abrirse el menú con `py -3.13 iniciar.py` (Linux: `python3.13 iniciar.py`). Las opciones son `--todo`, `--pruebas`, `--figuras`, `--verificar`, `--independiente` y `--referencias`. Las opciones de figuras, verificación e independiente necesitan los resultados locales de una ejecución completa. La opción de pruebas solo requiere G++ y Make, y la de referencias permite consultar los datos incluidos sin ejecutar experimentos.
+En nuestro equipo Windows, con los datos ya disponibles, la ejecución desde una carpeta nueva tardó aproximadamente cinco minutos y medio. Las descargas iniciales y las características del ordenador pueden aumentar la duración. Cada operación queda registrada en `results/ejecuciones/`. Si falla un paso, la ejecución se detiene y el estado indica error.
 
 ### Si ya se dispone de los datos
 
-Copiar los siete archivos originales sin descomprimir a `data/raw/`, o indicar la carpeta donde están:
+Copiar los siete originales sin descomprimir a `data/raw/`, o indicar la carpeta donde están:
+
+```bash
+bash instalar_linux.sh --datos /ruta/a/los/datos
+```
 
 ```powershell
 py -3.13 iniciar.py --todo --datos "C:\ruta\a\los\datos"
 ```
 
-En Linux: `python3.13 iniciar.py --todo --datos /ruta/a/los/datos`. Usar `--sin-descarga` para exigir que ya estén en `data/raw/`. Los ficheros existentes se verifican y no se reemplazan automáticamente si son incorrectos. Si falla una descarga, se puede reintentar o copiar manualmente los originales; no se conservan descargas parciales.
+La opción `--sin-descarga` exige que ya estén en `data/raw/` (no bloquea la instalación de dependencias Python). Los originales se verifican por tamaño y SHA-256 y no se reemplazan automáticamente si son incorrectos. El [manual](docs/INSTALACION.md#paso-5-datos-originales) incluye enlaces de descarga individual de SNAP y Zenodo y comandos de verificación. Los originales (~416 MiB) no se incluyen en el ZIP para evitar duplicar su distribución.
 
-| Fuente | Archivo(s) |
-|---|---|
-| [KuaiRec](https://kuairec.com/), [Zenodo](https://zenodo.org/records/18164998) | `KuaiRec.zip`, `user_features_raw.csv`, `video_raw_categories_multi.csv` |
-| [Facebook, SNAP](https://snap.stanford.edu/data/ego-Facebook.html) | `facebook_combined.txt.gz`, `facebook.tar.gz` |
-| [Email-Eu-core, SNAP](https://snap.stanford.edu/data/email-Eu-core.html) | `email-Eu-core.txt.gz`, `email-Eu-core-department-labels.txt.gz` |
-
-Los originales (~416 MiB) no se incluyen en el ZIP para evitar duplicar su distribución. La opción técnica `--entorno-actual` permite usar un intérprete con todas las versiones exactas ya instaladas, sin crear ni modificar un entorno. No es necesaria para el uso normal.
+Las opciones del menú incluyen reproducir todo, preparar el entorno (`--preparar`), pruebas C++, figuras, verificación, contrastes independientes y referencias. El modo técnico `--entorno-actual` utiliza un intérprete con todas las versiones exactas ya instaladas, sin crear ni modificar un entorno. No es necesario para el uso normal.
 
 ## 3. Qué ejecuta el lanzador
 
@@ -72,13 +62,13 @@ Cada programa se anuncia en la terminal y se comprueba su código de salida. Un 
 
 ### A. Automática
 
-Después de reproducir el trabajo, ejecutar `py -3.13 iniciar.py --verificar` (Linux: `python3.13 iniciar.py --verificar`). Comprueba la auditoría, los archivos de resultados locales y las 16 tablas de las figuras, además de la presencia de 26 pares de imágenes. La opción `--figuras` regenera las imágenes y vuelve a comprobar las tablas. En Windows: `py -3.13 iniciar.py --figuras`; en Linux: `python3.13 iniciar.py --figuras`. Los tiempos se miden localmente; se comprueba su validez, no su igualdad entre equipos.
+Después de reproducir el trabajo, ejecutar `py -3.13 iniciar.py --verificar` (Linux: `.venv/bin/python iniciar.py --verificar`). Comprueba la auditoría, los archivos de resultados locales y las 16 tablas de las figuras, además de la presencia de 26 pares de imágenes. La opción `--figuras` regenera las imágenes y vuelve a comprobar las tablas. En Windows: `py -3.13 iniciar.py --figuras`; en Linux: `.venv/bin/python iniciar.py --figuras`. Los tiempos se miden localmente; se comprueba su validez, no su igualdad entre equipos.
 
 La autoprueba modifica un factor en una copia temporal y exige que el comparador lo rechace. No altera los resultados originales. Los comparadores están en `scripts/comparar_*.py` y `scripts/verificar_figuras.py`. Esta comprobación no compara píxeles ni garantiza que cada gráfica represente fielmente sus datos; la inspección visual y del código siguen siendo útiles.
 
 ### B. Contrastes independientes de algoritmos
 
-Después de la reproducción completa, ejecutar `py -3.13 iniciar.py --independiente` (Linux: `python3.13 iniciar.py --independiente`). Utiliza NetworkX para verificar la estructura y las centralidades de grafos sintéticos y de Facebook y Email; utiliza una implementación matricial NumPy para contrastar 48 rankings de KuaiRec. No verifica independientemente cada simulación ni cada ranking. Las bibliotecas de validación no sustituyen al núcleo C++.
+Después de la reproducción completa, ejecutar `py -3.13 iniciar.py --independiente` (Linux: `.venv/bin/python iniciar.py --independiente`). Utiliza NetworkX para verificar la estructura y las centralidades de grafos sintéticos y de Facebook y Email; utiliza una implementación matricial NumPy para contrastar 48 rankings de KuaiRec. No verifica independientemente cada simulación ni cada ranking. Las bibliotecas de validación no sustituyen al núcleo C++.
 
 ### C. Comprobación manual de resultados y gráficas
 
@@ -109,6 +99,9 @@ Las imágenes regeneradas están en `results/figuras/tanda1/` a `tanda5/`. Las i
 - `scripts/`: Python para preprocesar, ejecutar, analizar y verificar. `experiments/`: configuración de sensibilidad.
 - `data/raw/`, `data/processed/`: originales y derivados. `results/`: referencias y salidas reproducibles.
 - `memoria/memoria.tex`: fuente LaTeX; `memoria/memoria.pdf`: memoria compilada; `memoria/figuras/`: imágenes incluidas. Para editar en Overleaf, subir solo `memoria.tex` y `figuras/` manteniendo rutas; localmente `cd memoria; latexmk -pdf memoria.tex` o dos pasadas de `pdflatex memoria.tex`.
+- `docs/INSTALACION.md`: manual de instalación y ejecución en Linux y Windows.
+- `instalar_linux.sh`: instalación automática y reproducción de Linux.
+- `docs/Validacion_instalacion_v11.md`: validación de la instalación limpia y reproducción en Debian; `tests/test_instalador_linux.py` contiene las pruebas simuladas del instalador.
 - `docs/Memoria_AED.md`: memoria técnica acumulativa y registro detallado de IA; `docs/Analisis_final_tanda*.md`: protocolos y tablas.
 - `docs/Validacion_v09.txt`: transcripción de reproducción desde el proyecto reconstruido en Linux.
 
